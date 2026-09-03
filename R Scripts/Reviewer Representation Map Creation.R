@@ -1,5 +1,3 @@
-#set your working directory
-setwd()
 
 #load packages
 library(tidyverse)
@@ -12,13 +10,15 @@ library(scales)
 library(readxl)
 library(patchwork)
 
+DATA_DIR <- "Datasets/"
+
 #import the datasets
-Submissions_Map_Data<- read_excel("Submissions_Map_Data.xlsx")
-submissions_nodeskreject<- read_excel("Submissions_Map_Data_nodeskrejects.xlsx")
-invited_reviewer<- read_excel("invited_reviewer.xlsx")
-agreed_reviewer<- read_excel("agreed_reviewer.xlsx")
-invited_reviewer_nodeskrejects<- read_excel("invited_reviewer_nodeskrejects.xlsx")
-agreed_reviewer_nodeskrejects<- read_excel("agreed_reviewer_nodeskrejects.xlsx")
+Submissions_Map_Data<- read_excel(file.path(DATA_DIR, "Submissions_Map_Data.xlsx"))
+submissions_nodeskreject<- read_excel(file.path(DATA_DIR, "Submissions_Map_Data_nodeskrejects.xlsx"))
+invited_reviewer<- read_excel(file.path(DATA_DIR, "invited_reviewer.xlsx"))
+agreed_reviewer<- read_excel(file.path(DATA_DIR, "agreed_reviewer.xlsx"))
+invited_reviewer_nodeskrejects<- read_excel(file.path(DATA_DIR, "invited_reviewer_nodeskrejects.xlsx"))
+agreed_reviewer_nodeskrejects<- read_excel(file.path(DATA_DIR, "agreed_reviewer_nodeskrejects.xlsx"))
 
 #download world map
 world<-ne_countries(scale="medium", returnclass="sf")

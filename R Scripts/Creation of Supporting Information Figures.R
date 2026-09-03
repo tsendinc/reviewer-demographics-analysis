@@ -1,4 +1,3 @@
-setwd("")
 
 #load the packages
 library(readxl)
@@ -10,10 +9,13 @@ library(scales)
 library(tidyr)
 library(gridExtra)
 
+DATA_DIR <- "Datasets/"
+
 #Figures
 
 #Figure S1: Distribution of Reviewer Invitation Responses
-figureS1_data <- read_excel("Figure S1 Data.xlsx")
+message("Figure S1")
+figureS1_data <- read_excel(file.path(DATA_DIR, "Figure S1 Data.xlsx"))
 
 figureS1_data<-figureS1_data%>%
   arrange(desc(n)) %>%
@@ -67,8 +69,8 @@ ggsave(
 )
 
 #Figure S3: Reviewer Invitation Acceptance Rate by Reviewer Region, 2020-2025
-
-figureS3_data <- read_excel("Figure S3 Data.xlsx")
+message("Figure S3")
+figureS3_data <- read_excel(file.path(DATA_DIR, "Figure S3 Data.xlsx"))
 
 ci<-binom.confint(
   x=figureS3_data$accepted,
@@ -136,7 +138,8 @@ ggsave(
 )
 
 #Figure S4: Reviewer Invitation Acceptance Rate by Author Region, 2020-2025
-figureS4_data <- read_excel("Figure S4 Data.xlsx")
+message("Figure S4")
+figureS4_data <- read_excel(file.path(DATA_DIR, "Figure S4 Data.xlsx"))
 
 ci<-binom.confint(
   x=figureS4_data$accepted,
@@ -204,7 +207,8 @@ ggsave(
 )
 
 #Figure S5: Reviewer Invitation Acceptance Rate by Reviewer-Author Region Match, 2020-2025
-figureS5_data <- read_excel("Figure S5 Data.xlsx")
+message("Figure S5")
+figureS5_data <- read_excel(file.path(DATA_DIR, "Figure S5 Data.xlsx"))
 
 ci<-binom.confint(
   x=figureS5_data$accepted,
@@ -272,7 +276,8 @@ ggsave(
 )
 
 #Figure S6: Reviewer Invitation Acceptance Rate by World Bank Income Level, 2020-2025
-figureS6_data <- read_excel("Figure S6 Data.xlsx")
+message("Figure S6")
+figureS6_data <- read_excel(file.path(DATA_DIR, "Figure S6 Data.xlsx"))
 
 ci<-binom.confint(
   x=figureS6_data$accepted,
@@ -340,7 +345,8 @@ ggsave(
 )
 
 #Figure S7: Reviewer Invitation Acceptance Rate by Reviewer Race, 2020-2025
-figureS7_data <- read_excel("Figure S7 Data.xlsx")
+message("Figure S7")
+figureS7_data <- read_excel(file.path(DATA_DIR, "Figure S7 Data.xlsx"))
 
 ci<-binom.confint(
   x=figureS7_data$accepted,
@@ -408,7 +414,8 @@ ggsave(
 )
 
 #Figure S8: Reviewer Invitation Acceptance Rate by Reviewer Gender, 2020-2025
-figureS8_data <- read_excel("Figure S8 Data.xlsx")
+message("Figure S8")
+figureS8_data <- read_excel(file.path(DATA_DIR, "Figure S8 Data.xlsx"))
 
 ci<-binom.confint(
   x=figureS8_data$accepted,
@@ -476,7 +483,8 @@ ggsave(
 )
 
 #Figure S9: Reviewer Invitation Acceptance Rate by Author Suggested vs. Not Author Suggested, 2020-2025
-figureS9_data <- read_excel("Figure S9 Data.xlsx")
+message("Figure S9")
+figureS9_data <- read_excel(file.path(DATA_DIR, "Figure S9 Data.xlsx"))
 
 ci<-binom.confint(
   x=figureS9_data$accepted,

@@ -1,4 +1,3 @@
-setwd("")
 
 #load the packages
 library(readxl)
@@ -9,10 +8,14 @@ library(ggplot2)
 library(scales)
 library(tidyr)
 library(gridExtra)
+
 #Figures
 
+DATA_DIR <- "Datasets/"
+
 #Figure 1: Distribution of Reviewer Invitation Responses
-figure1_data <- read_excel("Figure 1 Data.xlsx")
+message("Figure 1")
+figure1_data <- read_excel(file.path(DATA_DIR, "Figure 1 Data.xlsx"))
 
 figure1_data<-figure1_data%>%
   arrange(desc(n)) %>%
@@ -66,8 +69,8 @@ ggsave(
 )
 
 #Figure 3: Reviewer Invitation Acceptance Rate by Reviewer Region, 2020-2025
-
-figure3_data <- read_excel("Figure 3 Data.xlsx")
+message("Figure 3")
+figure3_data <- read_excel(file.path(DATA_DIR, "Figure 3 Data.xlsx"))
 
 ci<-binom.confint(
   x=figure3_data$accepted,
@@ -135,7 +138,8 @@ ggsave(
 )
 
 #Figure 4: Reviewer Invitation Acceptance Rate by Author Region, 2020-2025
-figure4_data <- read_excel("Figure 4 Data.xlsx")
+message("Figure 4")
+figure4_data <- read_excel(file.path(DATA_DIR, "Figure 4 Data.xlsx"))
 
 ci<-binom.confint(
   x=figure4_data$accepted,
@@ -203,7 +207,8 @@ ggsave(
 )
 
 #Figure 5: Reviewer Invitation Acceptance Rate by Reviewer-Author Region Match, 2020-2025
-figure5_data <- read_excel("Figure 5 Data.xlsx")
+message("Figure 5")
+figure5_data <- read_excel(file.path(DATA_DIR, "Figure 5 Data.xlsx"))
 
 ci<-binom.confint(
   x=figure5_data$accepted,
@@ -271,7 +276,8 @@ ggsave(
 )
 
 #Figure 6: Reviewer Invitation Acceptance Rate by World Bank Income Level, 2020-2025
-figure6_data <- read_excel("Figure 6 Data.xlsx")
+message("Figure 6")
+figure6_data <- read_excel(file.path(DATA_DIR, "Figure 6 Data.xlsx"))
 
 ci<-binom.confint(
   x=figure6_data$accepted,
@@ -339,7 +345,8 @@ ggsave(
 )
 
 #Figure 7: Reviewer Invitation Acceptance Rate by Reviewer Race, 2020-2025
-figure7_data <- read_excel("Figure 7 Data.xlsx")
+message("Figure 7")
+figure7_data <- read_excel(file.path(DATA_DIR, "Figure 7 Data.xlsx"))
 
 ci<-binom.confint(
   x=figure7_data$accepted,
@@ -407,7 +414,8 @@ ggsave(
 )
 
 #Figure 8: Reviewer Invitation Acceptance Rate by Reviewer Gender, 2020-2025
-figure8_data <- read_excel("Figure 8 Data.xlsx")
+message("Figure 8")
+figure8_data <- read_excel(file.path(DATA_DIR, "Figure 8 Data.xlsx"))
 
 ci<-binom.confint(
   x=figure8_data$accepted,
@@ -475,7 +483,8 @@ ggsave(
 )
 
 #Figure 9: Reviewer Invitation Acceptance Rate by Author Suggested vs. Not Author Suggested, 2020-2025
-figure9_data <- read_excel("Figure 9 Data.xlsx")
+message("Figure 9")
+figure9_data <- read_excel(file.path(DATA_DIR, "Figure 9 Data.xlsx"))
 
 ci<-binom.confint(
   x=figure9_data$accepted,
@@ -543,7 +552,8 @@ ggsave(
 )
 
 #Figure 10: Reviewer Accept Recommendation Rate by Region (First Round; 95% Wilson CI)
-figure10_data <- read_excel("Figure 10 Data.xlsx")
+message("Figure 10")
+figure10_data <- read_excel(file.path(DATA_DIR, "Figure 10 Data.xlsx"))
 
 ci<-binom.confint(
   x=figure10_data$accepted,
@@ -614,7 +624,8 @@ ggsave(
 )
 
 #Figure 10b: Reviewer Minor Revision Recommendation Rate by Region (First Round; 95% Wilson CI)
-figure10b_data <- read_excel("Figure 10b Data.xlsx")
+message("Figure 10b")
+figure10b_data <- read_excel(file.path(DATA_DIR, "Figure 10b Data.xlsx"))
 
 ci<-binom.confint(
   x=figure10b_data$minor_revision,
@@ -685,7 +696,8 @@ ggsave(
 )
 
 #Figure 10c: Reviewer Major Revision Recommendation Rate by Region (First Round; 95% Wilson CI)
-figure10c_data <- read_excel("Figure 10c Data.xlsx")
+message("Figure 10c")
+figure10c_data <- read_excel(file.path(DATA_DIR, "Figure 10c Data.xlsx"))
 
 ci<-binom.confint(
   x=figure10c_data$major_revision,
@@ -756,7 +768,8 @@ ggsave(
 )
 
 #Figure 10d: Reviewer Rejection Recommendation Rate by Region (First Round; 95% Wilson CI)
-figure10d_data <- read_excel("Figure 10d Data.xlsx")
+message("Figure 10d")
+figure10d_data <- read_excel(file.path(DATA_DIR, "Figure 10d Data.xlsx"))
 
 ci<-binom.confint(
   x=figure10d_data$rejected,
@@ -858,7 +871,8 @@ ggsave(
 )
 
 #Figure 11: Reviewer Recommendation Rate by Author Reviewer Region Match (First Round; 95% Wilson CI)
-figure11_data <- read_excel("Figure 11 Data.xlsx")
+message("Figure 11")
+figure11_data <- read_excel(file.path(DATA_DIR, "Figure 11 Data.xlsx"))
 
 figure11_data <- figure11_data %>%
   mutate(
@@ -961,7 +975,8 @@ ggsave(
 )
 
 #Figure 12: Reviewer Rejection Recommendation Rate by Author Reviewer Country Match (First Round; 95% Wilson CI)
-figure12_data <- read_excel("Figure 12 Data.xlsx")
+message("Figure 12")
+figure12_data <- read_excel(file.path(DATA_DIR, "Figure 12 Data.xlsx"))
 
 figure12_data <- figure12_data %>%
   mutate(
@@ -1059,7 +1074,8 @@ ggsave(
 )
 
 #Figure 13: Reviewer Rejection Recommendation Rate by Income Level (First Round; 95% Wilson CI)
-figure13_data <- read_excel("Figure 13 Data.xlsx")
+message("Figure 13")
+figure13_data <- read_excel(file.path(DATA_DIR, "Figure 13 Data.xlsx"))
 
 figure13_data <- figure13_data %>%
   mutate(
@@ -1171,7 +1187,8 @@ ggsave(
 )
 
 #Figure 14: Reviewer Accept Recommendation Rate by Race (First Round; 95% Wilson CI)
-figure14_data <- read_excel("Figure 14 Data.xlsx")
+message("Figure 14")
+figure14_data <- read_excel(file.path(DATA_DIR, "Figure 14 Data.xlsx"))
 
 ci<-binom.confint(
   x=figure14_data$accepted,
@@ -1242,7 +1259,8 @@ ggsave(
 )
 
 #Figure 14b: Reviewer Minor Rev Recommendation Rate by Race (First Round; 95% Wilson CI)
-figure14b_data <- read_excel("Figure 14b Data.xlsx")
+message("Figure 14b")
+figure14b_data <- read_excel(file.path(DATA_DIR, "Figure 14b Data.xlsx"))
 
 ci<-binom.confint(
   x=figure14b_data$minor_revision,
@@ -1312,7 +1330,8 @@ ggsave(
   bg= "white"
 )
 #Figure 14c: Reviewer Major Rev Recommendation Rate by Race (First Round; 95% Wilson CI)
-figure14c_data <- read_excel("Figure 14c Data.xlsx")
+message("Figure 14c")
+figure14c_data <- read_excel(file.path(DATA_DIR, "Figure 14c Data.xlsx"))
 
 ci<-binom.confint(
   x=figure14c_data$major_revision,
@@ -1382,7 +1401,8 @@ ggsave(
   bg= "white"
 )
 #Figure 14d: Reviewer Rejection Recommendation Rate by Race (First Round; 95% Wilson CI)
-figure14d_data <- read_excel("Figure 14d Data.xlsx")
+message("Figure 14d")
+figure14d_data <- read_excel(file.path(DATA_DIR, "Figure 14d Data.xlsx"))
 
 ci<-binom.confint(
   x=figure14d_data$rejected,
@@ -1484,7 +1504,8 @@ ggsave(
 )
 
 #Figure 15: Reviewer Rejection Recommendation Rate by Gender (First Round; 95% Wilson CI)
-figure15_data <- read_excel("Figure 15 Data.xlsx")
+message("Figure 15")
+figure15_data <- read_excel(file.path(DATA_DIR, "Figure 15 Data.xlsx"))
 
 figure15_data <- figure15_data %>%
   mutate(
@@ -1605,7 +1626,8 @@ ggsave(
 
 
 #Figure 16: Reviewer Rejection Recommendation Rate by Author Suggested vs not (First Round; 95% Wilson CI)
-figure16_data <- read_excel("Figure 16 Data.xlsx")
+message("Figure 16")
+figure16_data <- read_excel(file.path(DATA_DIR, "Figure 16 Data.xlsx"))
 
 figure16_data <- figure16_data %>%
   mutate(
@@ -1703,53 +1725,3 @@ ggsave(
   dpi=600,
   bg= "white"
 )
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
