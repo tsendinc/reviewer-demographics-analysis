@@ -1936,3 +1936,258 @@ ggsave(
   dpi = 600,
   bg = "white"
 )
+
+# Figure 17: Reviewer Recommendation Rates by Author-Suggested Status and Regional Match (looking at interaction)
+message("Figure 17")
+figure17_data <- read_excel(file.path(DATA_DIR,"Figure 17 Data.xlsx"))
+
+figure17_data <- figure17_data %>%
+  mutate(
+    decision_type = factor(
+      decision_type,
+      levels = c(
+        "Accept",
+        "Minor Revision",
+        "Major Revision",
+        "Reject"
+      )
+    ),
+    
+    reviewer_group = factor(
+      reviewer_group,
+      levels = c(
+        "Not Author Suggested - Different Region",
+        "Author Suggested - Different Region",
+        "Author Suggested - Same Region",
+        "Not Author Suggested - Same Region"
+      )
+    ),
+    
+    short_label = case_when(
+      reviewer_group == "Not Author Suggested - Different Region" ~
+        "No AS\nDiff Reg",
+      
+      reviewer_group == "Author Suggested - Different Region" ~
+        "AS\nDiff Reg",
+      
+      reviewer_group == "Author Suggested - Same Region" ~
+        "AS\nSame Reg",
+      
+      reviewer_group == "Not Author Suggested - Same Region" ~
+        "No AS\nSame Reg"
+    )
+  ) %>%
+  arrange(
+    decision_type,
+    reviewer_group
+  )
+
+wilson_ci <- binom.confint(
+  x = figure17_data$decision_count,
+  n = figure17_data$total,
+  methods = "wilson"
+)
+
+figure17_data <- figure17_data %>%
+  mutate(
+    lower_ci = wilson_ci$lower,
+    upper_ci = wilson_ci$upper,
+    
+    axis_label = paste0(
+      short_label,
+      "\nN = ",
+      scales::comma(total)
+    )
+  )
+
+fig17 <- ggplot(
+  figure17_data,
+  aes(
+    x = axis_label,
+    y = decision_rate,
+    fill = reviewer_group
+  )
+) +
+  
+  geom_col(
+    width = 0.65,
+    show.legend = FALSE
+  ) +
+  
+  geom_errorbar(
+    aes(
+      ymin = lower_ci,
+      ymax = upper_ci
+    ),
+    width = 0.15,
+    linewidth = 0.6
+  ) +
+  
+  geom_text(
+    aes(
+      label = percent(
+        decision_rate,
+        accuracy = 0.1
+      )
+    ),
+    vjust = -0.7,
+    size = 4
+  ) +
+  
+  facet_grid(
+    . ~ decision_type,
+    scales = "free_x",
+    space = "free_x"
+  ) +
+  
+  scale_x_discrete(
+    guide = guide_axis(
+      n.dodge = 1
+    )
+  ) +
+  
+  scale_fill_manual(
+    values = c(
+      "Not Author Suggested - Different Region" = "#009E73",
+      "Author Suggested - Different Region" = "#E69F00",
+      "Author Suggested - Same Region" = "#D55E00",
+      "Not Author Suggested - Same Region" = "#0072B2"
+    )
+  ) +
+  
+  scale_y_continuous(
+    labels = percent_format(accuracy = 1),
+    limits = c(0, 0.55),
+    breaks = seq(
+      0,
+      0.50,
+      by = 0.10
+    ),
+    expand = expansion(
+      mult = c(0, 0.03)
+    )
+  ) +
+  
+  labs(
+    x = NULL,
+    y = "Reviewer Recommendation Rate"
+  ) +
+  
+  theme_classic() +
+  
+  theme(
+    panel.grid.major.y = element_line(
+      color = "grey85",
+      linewidth = 0.4
+    ),
+    
+    strip.background = element_rect(
+      fill = "white",
+      color = "grey50"
+    ),
+    
+    strip.text = element_text(
+      face = "bold",
+      size = 11
+    ),
+    
+    panel.border = element_rect(
+      color = "grey60",
+      fill = NA
+    ),
+    
+    panel.spacing.x = grid::unit(
+      0.6,
+      "cm"
+    ),
+    
+    axis.text.x = element_text(
+      size = 9,
+      lineheight = 0.95,
+      hjust = 0.5,
+      vjust = 1,
+      margin = margin(t = 8)
+    )
+  )
+
+fig17
+ggsave(
+  filename = "fig17.png",
+  plot = fig17,
+  width = 15,
+  height = 7,
+  dpi = 600,
+  bg = "white"
+)
+#Figure 18: breakdown of author suggested and same region
+selected_reviewer_groups <- figure17_data %>%
+  filter(
+    reviewer_group %in% c(
+      "Author Suggested - Same Region",
+      "Author Suggested - Different Region",
+      "Not Author Suggested - Same Region",
+      "Not Author Suggested - Different Region"
+    )
+  ) %>%
+  distinct(reviewer_group, total) %>%
+  mutate(
+    group_label = factor(
+      reviewer_group,
+      levels = c(
+        "Author Suggested - Different Region",
+        "Author Suggested - Same Region",
+        "Not Author Suggested - Different Region",
+        "Not Author Suggested - Same Region"
+      )
+    )
+  )
+
+fig18<-ggplot(selected_reviewer_groups,
+              aes(x = group_label, y = total, fill = reviewer_group)) +
+  geom_col(width = 0.65) +
+  geom_text(
+    aes(label = scales::comma(total)),
+    vjust = -0.4,
+    size = 5
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Not Author Suggested - Different Region" = "#009E73",
+      "Author Suggested - Different Region" = "#E69F00",
+      "Author Suggested - Same Region" = "#D55E00",
+      "Not Author Suggested - Same Region" = "#0072B2"
+    )
+  ) +
+  scale_x_discrete(
+    labels = c(
+      "Author Suggested - Different Region" = "Author Suggested\nDifferent Region",
+      "Author Suggested - Same Region" = "Author Suggested\nSame Region",
+      "Not Author Suggested - Different Region" = "Not Author Suggested\nDifferent Region",
+      "Not Author Suggested - Same Region" = "Not Author Suggested\nSame Region"
+    )
+  ) +
+  scale_y_continuous(
+    labels = scales::comma,
+    expand = expansion(mult = c(0, 0.12))
+  ) +
+  labs(
+    x = NULL,
+    y = "Number of Reviewers"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    legend.position = "none",
+    plot.title = element_text(hjust = 0.5, face = "bold"),
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor = element_blank()
+  )
+fig18
+ggsave(
+  filename = "fig18.png",
+  plot = fig18,
+  width = 15,
+  height = 7,
+  dpi = 600,
+  bg = "white"
+)
+
