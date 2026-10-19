@@ -1,0 +1,454 @@
+---
+title: "JGR: Biogeosciences Reviewer Demographics Editorial"
+author: ""
+date: ""
+output:
+  pdf_document:
+    latex_engine: xelatex
+    toc: false
+    number_sections: false
+    fig_caption: true
+fontsize: 11pt
+geometry: margin=1in
+header-includes:
+  - '\usepackage{float}'
+  - '\usepackage{caption}'
+  - '\captionsetup[figure]{position=top,justification=raggedright,singlelinecheck=false}'
+---
+
+\pagenumbering{gobble}
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  warning = FALSE,
+  message = FALSE,
+  fig.align = "center",
+  out.width = "100%"
+)
+
+DATA_DIR <- "Datasets/"
+
+library(readxl)
+library(stringr)
+library(binom)
+library(dplyr)
+library(ggplot2)
+library(scales)
+library(tidyr)
+library(gridExtra)
+```
+
+\begin{center}
+Ben Bond-Lamberty\textsuperscript{1},
+Tuba Sendinc Callovini\textsuperscript{2},
+Gil Bohrer\textsuperscript{3},
+Xiaojuan Feng\textsuperscript{4},
+Marguerite A. Xenopoulos\textsuperscript{5}
+
+\vspace{0.5cm}
+
+\small
+
+\textsuperscript{1} Joint Global Change Research Institute, Pacific Northwest National Laboratory, College Park, MD, USA
+
+\textsuperscript{2} American Geophysical Union, Washington, DC, USA
+
+\textsuperscript{3} Department of Civil, Environmental and Geodetic Engineering, Ohio State University, Columbus, OH, USA
+
+\textsuperscript{4} College of Resources and Environment, University of Chinese Academy of Sciences, Beijing, China
+
+\textsuperscript{5} Department of Biology, Trent University, Peterborough, Ontario, Canada
+
+\end{center}
+
+\vspace{0.5cm}
+
+
+# Abstract
+
+The peer review process is a core part of modern-day science but there are continued concerns over equity, implicit bias, conflicts of interest, and other issues. Databases assembled by journals and publishers allow us to test for and quantify the presence of such distorting factors. We examined reviewer invitation patterns and acceptance behavior for JGR: Biogeosciences between 2020 and 2025, based on 25,559 reviewer invitations and the subsequent editorial decisions. Most invited reviewers were concentrated in North America, Europe, and East Asia; most reviewers identified as white and were based in Europe or North America; and male reviewers outnumbered female reviewers by roughly two to one. We found little evidence of a systematic bias driven by reviewer demography in acceptance decisions. However, author-suggested reviewers gave significantly more positive recommendations, consistent with many previous studies; and reviewers from the same geographic region as the lead author also gave notably more positive evaluations. In summary, while there are encouraging aspects to these data, JGR: Biogeosciences' reviewer community remains substantially less geographically diverse than the authorship community it serves. We encourage editors of all journals to be cautious in using author-suggested reviewers and consider geographic diversity as a criterion when conducting the peer-review process.
+\clearpage
+\pagenumbering{arabic}
+\newpage
+
+# Introduction
+Peer review, in which a manuscript describing scientific findings is assessed and critiqued by reviewers, has been a central part of science over the last sixty years, although its roots are much older (Benos et al., 2007; Wills, 2024). Peer review aims to ensure that published papers are scientifically strong, with robust and novel findings that have impact across science and society (Alberts et al., 2008; Jiang et al., 2026), and depends on editors and expert reviewers to provide unbiased, consistent, and timely critiques and feedback.
+
+There are known problems with the peer review process. These include the high variability between reviewers (Marsh et al., 2007); implicit bias, in which unconscious stereotypes based on race, gender, country of origin, and other factors distort the assessment of manuscript quality and novelty (Parker et al., 2018); country-level equity and structural imbalances (e.g. Kim et al., 2022); the efficiency of the process; and its inability to detect scientific fraud (Crocker and Cooper, 2011). These are subset of broader concerns around improving the strength, fairness, and equity of access in different fields of research (Lee et al., 2013) that have been addressed by previous Journal of Geophysical Research: Biogeosciences editorials (Murphy et al., 2026; Xenopoulos et al., 2023, 2024). Traditionally, however, it has been difficult to quantify the extent and impact of these potential biases and problems in the peer-review process.
+
+The JGR:Biogeosciences editorial team, and the American Geophysical Union more broadly, has a strong interest in using quantitative data to understand the efficiency, equity, fairness, and robustness of the journal’s review process. Such bibliometric analyses leverage publisher databases of submissions, review invitations and recommendations, and final manuscript outcome to quantify these issues. We used such data to examine reviewer invitation patterns and acceptance behavior for JGR:B across 25,559 reviewer invitations between 2020 and 2025, focusing in particular on geographic, racial and gender distribution, and testing the impact of factors such as reviewer-author region match and preferred (i.e., suggested by authors) reviewers.
+
+# Methods
+Manuscripts submitted to JGR: Biogeosciences are first screened by the Editor in Chief, who assesses journal fit and looks for conflicts and/or warning flags, and AGU staff, who check data availability and technical requirements. Manuscripts are then assigned to one of four Editors; after reading the submission, they either make an immediate decision or, more commonly, assign it to an Associate Editor (AE) to handle the peer-review process. AEs can decline to send a manuscript out for review, but generally invite potential reviewers, drawing from author suggestions, their domain knowledge, and/or subject searches. Author-suggested reviewers leverage authors’ knowledge of their field to identify people most suited to assess the quality and importance of the submitted manuscript; however, authors have—at least in theory—an incentive to suggest reviewers who will provide positive reviews, and many journals have moved away from this practice (Acuna et al., 2022).
+
+We examined reviewer invitation patterns and acceptance behavior for JGR:B between 2020 and 2025, based on data downloaded from the AGU journal database GEMS on February 27, 2026. The unit of analysis was the reviewer-manuscript pair: each observation reflects a single invitation to a potential reviewer for a specific manuscript. We summarized geographic, racial and gender distribution across submissions, looking at the effect of reviewer-author region match and author-suggested reviewers. An important metric that we examined was the “reviewer representation ratio,” which we defined as reviewer invitations and acceptances normalized by country submissions (excluding desk rejections). For example, if country A had twice as many reviewer invitations as country B, but it also had four times as many submissions to the journal, its researchers were in fact being under-invited as reviewers during this time period. This was only computed for countries with >X submissions.
+All analyses were conducted using R v4.6.0 (R Core Team, 2026).
+
+# Results and discussion
+
+Across 25,559 invitations in the 2020-2025 time period, 7,539 were accepted (39.4%). Most invited reviewers were concentrated in North America, Europe, and East Asia; most reviewers identified as white and were based in Europe or North America; and male reviewers outnumbered female reviewers by roughly two to one (EXACT NUMBERS). Reviewer invitations were most commonly sent to scientists in the USA (10,215 or 45.8%), China (2,702 or 12.1%), and Canada (1,380 or 6.2%).
+Like many journals, JGR:B has invested significantly in training with respect to unconscious bias and other issues (Xenopoulos et al., 2023), and, while keeping in mind that absence of evidence is not evidence of absence, we are gratified over some negative results.
+
+1. No difference in gender/region recommendations, etc.
+2. Little evidence of systematic decision bias from reviewer pool skew (see below)
+3. Caveats: gender and region are self-reported with high no-report rates
+
+However, there was a sustained mismatch between the geography of submissions and that of reviewers. We computed a “reviewer representation ratio,” reviewer invitations divided by submissions, for each geographic country (Figure 1). The US, Canada, and much of Western Europe were generally well represented, with reviewer representation ratios ≥1. Countries such as Australia, South Africa, Argentina, Finland, and Spain received a larger share of reviewer invitations than would be expected based on their share of submissions. Conversely, China, India, Mexico, Russia, and several Eastern European countries received a smaller share of reviewer invitations relative to their contribution to submissions (i.e., a ratio ≤1).
+
+This is true even though Chinese reviewers are more likely to accept (Figure 2). Overall, Chinese researchers had the highest acceptance rate (48%), followed by those from Africa (35%) and other countries in Asia (34%). The US/Canada (31%) and Mexico/Central/South America (30%) regions fell into a middle range.
+
+4. In terms of absolute counts, US/Canada (N=3,624) and Europe (N=1,456) dominated total accepted invitations. In contrast, regions such as Africa (N=40) and Mexico/Central/South America (N=110) had very small counts which limits the reliability and generalizability of their acceptance rates.
+5. Overall, there was a clear inverse pattern between volume and responsiveness: high-volume regions such as US/Canada and Europe exhibited lower acceptance rates, while lower volume regions such as China and Africa had higher rates. The small sample sizes of some regions (especially Africa and Latin America) mean those higher rates should be interpreted cautiously.
+
+There was also a striking same-region effect (Figure 3) in which reviewers from the same region as the authors give more favorable assessments. This is consistent with author perceptions in a recent report, in which “country-related bias (62%) was the most commonly perceived bias” (Dhand et al., 2026), and with journal-specific analyses (Fox et al., 2017).
+
+Finally, author-suggested reviewers gave more favorable recommendations. Such “preferred” reviewers recommended minor revisions at a noticeably higher rate (~43% vs ~33%) and also submitted more acceptance recommendations (~4.2% vs 3%). Importantly, the causality is not clear here; it could be a ‘friend bias’ effect, or that author-suggested reviewers are more familiar with the field, or be confounded with the same-region effect (i.e., authors are suggesting reviewers from their regions). This is consistent with an extensive literature showing that author-suggested reviewers rate manuscripts more positively than editor-selected reviewers do (Marsh et al. 2007; Rivara et al. 2007; Fox et al. 2017). For example, author-suggested reviewers rated manuscripts ~20% (Acuna et al., 2022) or 30–42% (Bornmann and Daniel, 2010) in different sections of the mega-journal PLOS ONE.
+
+# Caveats, conclusions, and next steps
+6. Importance of working towards fair, efficient, and inclusive scientific journals
+7. Importance of balancing author-suggested reviewers with non-suggested ones
+8. Rise of China’s science over the last generation — but Chinese scientists not being invited as reviewers, or editors, at rates commensurate with their submissions
+a. ‘Old guard’ effect of editors using known (generally western) reviewers
+b. Problem with identifying Chinese reviewers with alphabetic names. Potential solutions: provide Chinese characters or ORCID
+c. Given the overall higher willingness of Chinese reviewers to accept invitations, we encourage AEs and Editors to explore their potential as reviewers.
+d. We (JGR:B) have started ECEFs to train the next generation of AEs. This may be a good idea for (co-)reviewers, too.
+e. We also encourage AEs to add and mix reviewers not suggested by the authors and from different regions to ensure openness and fairness.
+
+# Data availability
+All data and code needed to reproduce the results shown here are available at https://github.com/tsendinc/reviewer-demographics-analysis and permanently archived at TODO.
+
+# Acknowledgments
+Acknowledgments
+
+# References
+Acuna, D. E., Teplitskiy, M., Evans, J. A., and Kording, K.: Author-suggested reviewers rate manuscripts much more favorably: A cross-sectional analysis of the neuroscience section of PLOS ONE, PLoS One, 17, e0273994, 2022.
+
+Alberts, B., Hanson, B., and Kelner, K. L.: Reviewing peer review, Science, 321, 15, 2008.
+
+Benos, D. J., Bashari, E., Chaves, J. M., Gaggar, A., Kapoor, N., LaFrance, M., Mans, R., Mayhew, D., McGowan, S., Polter, A., Qadri, Y., Sarfare, S., Schultz, K., Splittgerber, R., Stephenson, J., Tower, C., Walton, R. G., and Zotov, A.: The ups and downs of peer review, Adv. Physiol. Educ., 31, 145–152, 2007.
+
+Bornmann, L. and Daniel, H.-D.: Do author-suggested reviewers rate submissions more favorably than editor-suggested reviewers? A study on atmospheric chemistry and physics, PLoS One, 5, e13345, 2010.
+Crocker, J. and Cooper, M. L.: Addressing scientific fraud, Science, 334, 1182, 2011.
+
+Dhand, R., Swaminathan, S., Aldabbagh, F., Ganpatsingh, A., and Lucraft, M.: Perceptions of fairness and bias in the scholarly publishing ecosystem: a global survey, Springer Nature, https://stories.springernature.com/fairness-in-scholarly-publishing/ (last access: 9 September 2026), 2026.
+
+Dhand, R., Swaminathan, S., Aldabbagh, F., Ganpatsingh, A., and Lucraft, M.: Perceptions of fairness and bias in the scholarly publishing ecosystem: a global survey, Springer Nature, https://stories.springernature.com/fairness-in-scholarly-publishing/ (last access: 9 September 2026), 2026.
+
+Fox, C. W., Burns, C. S., Muncy, A. D., and Meyer, J. A.: Author‐suggested reviewers: gender differences and influences on the peer review process at an ecology journal, Funct. Ecol., 31, 270–280, 2017.
+
+Jiang, H., Li, H., Wang, Z., Fan, Y., and Zeng, A.: Demanding peer review is associated with higher impact in published science, , arXiv [cs.DL]arXivhttps://doi.org/10.48550/arXiv.2604.14047, 2026.
+
+Kim, D.-G., Bond-Lamberty, B., Ryu, Y., Seo, B., and Papale, D.: Ideas and perspectives: Enhancing research and monitoring of carbon pools and land-to-atmosphere greenhouse gases exchange in developing countries, Biogeosciences, 19, 1435–1450, 2022.
+
+Lawson, R.: Small sample confidence intervals for the odds ratio, Commun. Stat. Simul. Comput., 33, 1095–1113, 2004.
+
+Lee, C. J., Sugimoto, C. R., Zhang, G., and Cronin, B.: Bias in peer review, J. Am. Soc. Inf. Sci. Technol., 64, 2–17, 2013.
+
+Marsh, H. W., Bond, N. W., and Jayasinghe, U. W.: Peer review process: Assessments by applicant-nominated referees are biased, inflated, unreliable and invalid, Aust. Psychol., 42, 33–38, 2007.
+
+Murphy, B. A., Talbot, C. J., Bao, H., Boodoo, K. S., and Morris, K. A.: Behind the Veil of Journal Editing, https://eos.org/editors-vox/behind-the-veil-of-journal-editing, last access: 8 September 2026, 2026., 2026.
+
+Parker, T. H., Griffith, S. C., Bronstein, J. L., Fidler, F., Foster, S., Fraser, H., Forstmeier, W., Gurevitch, J., Koricheva, J., Seppelt, R., Tingley, M. W., and Nakagawa, S.: Empowering peer reviewers with a checklist to improve transparency, Nat Ecol Evol, 2, 929–935, 2018.
+R Core Team: R: A Language and Environment for Statistical Computing, https://doi.org/10.32614/R.manuals, 2026., 2026.
+
+Wills, M.: The History of Peer Review Is More Interesting Than You Think, https://daily.jstor.org/the-history-of-peer-review-is-more-interesting-than-you-think/, last access: 9 September 2026, 2024., 2024.
+
+Wilson, E. B.: On confidence intervals, Proc. Natl. Acad. Sci. U. S. A., 28, 88–93, 1942.
+
+Xenopoulos, M. A., Bond-Lamberty, B., Huntzinger, D., Desai, A. R., Feng, X., Hammond, W. M., Moore, D. J. P., Peng, X., Sahagian, D., Santin, C., Vargas, R., Wells, N. S., and Wooden, P.: Update on our action plan for equity, inclusion, and diversity in publishing at JGR: Biogeosciences, J. Geophys. Res. Biogeosci., 128, https://doi.org/10.1029/2023jg007712, 2023.
+
+Xenopoulos, M. A., Bond-Lamberty, B., Desai, A. R., Huntzinger, D., Buchanan, P. R., East, A. E., Singh, A., Wooden, P., Jewett, K., and Ricci, M.: AGU Publications updates authorship policy to foster greater equity and transparency in global research collaborations, AGU Advances, 5, https://doi.org/10.1029/2024av001298, 2024.
+
+\newpage
+
+```{r map-data, include=FALSE}
+library(sf)
+library(ggplot2)
+library(dplyr)
+library(scales)
+
+map_data <- readRDS(
+ file.path(DATA_DIR,
+    "Reviewer_Representation_Map_Data_Figures.rds"
+  )
+)
+```
+## Figure 1. Invited Reviewer Representation by Country
+\begin{figure}[H]
+\centering
+\caption{Invited reviewer representation by country.}
+
+```{r figure2, fig.width=12, fig.height=6, fig.cap=NULL, out.width="100%"}
+p <- ggplot() +
+  geom_sf(
+    data = map_data,
+    fill = "grey90",
+    color = "white",
+    size = 0.12
+  ) +
+  geom_sf(
+    data = subset(map_data, reviewer_status == "Invited reviewers, no submissions"),
+    fill = "#f4a261",
+    color = "white",
+    size = 0.12
+  ) +
+  geom_sf(
+    data = subset(map_data, submission == "Has submission"),
+    fill = "#6B8F71",
+    color = "white",
+    size = 0.12
+  ) +
+  geom_sf(
+    data = subset(map_data, reviewer_status == "Has representation ratio"),
+    aes(fill = plot_ratio),
+    color = "white",
+    size = 0.12
+  ) +
+  scale_fill_gradientn(
+    colours = c("#edf4fa", "#d7e6f2", "#8fb6d9", "#5f8fc1", "#5f8fc1", "#163d6b", "#001d3d"),
+    values = scales::rescale(c(0, 0.5, 0.8, 1, 1.2, 1.5, 2)),
+    na.value = c(0, 2),
+    limits = c(0, 2),
+    breaks = seq(0, 2, by = 0.5),
+    labels = seq(0, 2, by = 0.5),
+    name = "Reviewer Representation Ratio"
+  ) +
+  labs(
+    title = "Invited Reviewer Representation by Country",
+    subtitle = "Invited Reviewer share relative to submission share"
+  ) +
+  theme_void() +
+  theme(
+    plot.title = element_text(size = 13, face = "bold", margin = margin(b = 1)),
+    plot.subtitle = element_text(size = 9, margin = margin(b = 0)),
+    legend.title = element_text(size = 8),
+    legend.text = element_text(size = 7),
+    plot.caption = element_text(size = 8.5, color = "grey40", hjust = 0),
+    legend.position = "bottom",
+    legend.key.width = unit(1.6, "cm"),
+    legend.key.height = unit(0.25, "cm"),
+    legend.margin = margin(-5, 0, 0, 0),
+    plot.margin = margin(-40, 5, -30, 5)
+  ) +
+  guides(
+    fill = guide_colorbar(
+      title.position = "top",
+      barwidth = 7,
+      barheight = 0.35
+    )
+  ) +
+  coord_sf(
+    ylim = c(-58, 85),
+    expand = FALSE
+  )
+
+p
+```
+
+\vspace{0.2cm}
+
+\noindent\parbox{\linewidth}{
+\footnotesize
+\textit{Note.} Orange indicates countries with invited reviewers but no submissions. Green indicates countries with submissions but no invited reviewers. Grey indicates countries with neither submissions nor invited reviewers.
+}
+
+\end{figure}
+
+## Figure 2. Reviewer Invitation Acceptance Rate by Reviewer Region, 2020–2025
+```{r figure2-data, include=FALSE}
+# Import Figure 2 data
+figure2_data <- read_excel(
+ file.path(DATA_DIR,
+    "Figure 3 Data.xlsx"
+  )
+)
+
+# Calculate 95% Wilson confidence intervals
+ci <- binom.confint(
+  x = figure2_data$accepted,
+  n = figure2_data$total,
+  methods = "wilson",
+  conf.level = 0.95
+)
+
+# Prepare data
+figure2_data <- figure2_data %>%
+  mutate(
+    lower = ci$lower,
+    upper = ci$upper
+  ) %>%
+  arrange(desc(accepted)) %>%
+  mutate(
+    region_label = paste0(
+      str_wrap(reviewer_region, width = 12),
+      "\nN = ", scales::comma(accepted)
+    ),
+    region_label = factor(
+      region_label,
+      levels = region_label
+    )
+  )
+```
+\begin{figure}[H]
+\centering
+\caption{Reviewer Invitation Acceptance Rate by Reviewer Region, 2020--2025.}
+
+```{r figure2-plot, fig.width=12, fig.height=7, fig.cap=NULL, out.width="100%"}
+fig2 <- ggplot(
+  figure2_data,
+  aes(x = region_label, y = acceptance_rate)
+) +
+  geom_col(
+    width = 0.65,
+    fill = "#009E73"
+  ) +
+  geom_errorbar(
+    aes(ymin = lower, ymax = upper),
+    width = 0.15,
+    linewidth = 0.5
+  ) +
+  geom_text(
+    aes(
+      label = scales::percent(
+        acceptance_rate,
+        accuracy = 0.1
+      )
+    ),
+    vjust = -1.4,
+    size = 4
+  ) +
+  scale_y_continuous(
+    labels = scales::percent_format(accuracy = 1),
+    expand = expansion(mult = c(0, 0.12))
+  ) +
+  labs(
+    x = NULL,
+    y = "Reviewer Invitation Acceptance Rate"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    legend.position = "none",
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor = element_blank(),
+    axis.text.x = element_text(
+      size = 14,
+      lineheight = 0.9
+    ),
+    axis.title.y = element_text(size = 12)
+  )
+
+fig2
+```
+
+\vspace{0.2cm}
+
+\noindent\parbox{\linewidth}{
+\footnotesize
+\textit{Note.} Error bars indicate 95\% Wilson confidence intervals. N represents the number of accepted reviewer invitations in each region.
+}
+
+\end{figure}
+
+
+## Figure 3. Reviewer Invitation Acceptance Rate by Author Region, 2020–2025
+
+```{r figure3-data, include=FALSE}
+# Import data
+figure2_data <- read_excel(
+ file.path(DATA_DIR,
+    "Figure 4 Data.xlsx"
+  )
+)
+
+# Calculate 95% Wilson confidence intervals
+ci <- binom.confint(
+  x = figure2_data$accepted,
+  n = figure2_data$total,
+  methods = "wilson",
+  conf.level = 0.95
+)
+
+figure2_data <- figure2_data %>%
+  mutate(
+    lower = ci$lower,
+    upper = ci$upper
+  ) %>%
+  arrange(desc(accepted)) %>%
+  mutate(
+    region_label = paste0(
+      str_wrap(author_region, width = 12),
+      "\nN = ", scales::comma(accepted)
+    ),
+    region_label = factor(
+      region_label,
+      levels = region_label
+    )
+  )
+```
+
+\begin{figure}[H]
+\centering
+\caption{Reviewer Invitation Acceptance Rate by Author Region, 2020--2025.}
+
+```{r figure3-plot, fig.width=12, fig.height=7, fig.cap=NULL, out.width="100%"}
+fig2 <- ggplot(
+  figure2_data,
+  aes(
+    x = region_label,
+    y = acceptance_rate
+  )
+) +
+  geom_col(
+    width = 0.65,
+    fill = "#009E73"
+  ) +
+  geom_errorbar(
+    aes(
+      ymin = lower,
+      ymax = upper
+    ),
+    width = 0.15,
+    linewidth = 0.5
+  ) +
+  geom_text(
+    aes(
+      label = scales::percent(
+        acceptance_rate,
+        accuracy = 0.1
+      )
+    ),
+    vjust = -1.4,
+    size = 4
+  ) +
+  scale_y_continuous(
+    labels = scales::percent_format(accuracy = 1),
+    expand = expansion(mult = c(0, 0.12))
+  ) +
+  labs(
+    x = NULL,
+    y = "Reviewer Invitation Acceptance Rate"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    legend.position = "none",
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor = element_blank(),
+    axis.text.x = element_text(
+      size = 14,
+      lineheight = 0.9
+    ),
+    axis.title.y = element_text(size = 12)
+  )
+
+fig2
+```
+
+\vspace{0.2cm}
+
+\noindent\parbox{\linewidth}{
+\footnotesize
+\textit{Note.} Error bars represent 95\% Wilson confidence intervals for the reviewer invitation acceptance rate. N indicates the number of accepted reviewer invitations in each author region.
+}
+
+\end{figure}
