@@ -11,3 +11,5 @@
 
 # Rmarkdown products
 *.pdf
+*log
+*tex
