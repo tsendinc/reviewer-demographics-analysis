@@ -8,3 +8,6 @@
 
 # Ignore OS files
 .DS_Store
+
+# Rmarkdown products
+*.pdf

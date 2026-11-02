@@ -167,7 +167,7 @@ library(sf)
 library(ggplot2)
 library(dplyr)
 library(scales)
-
+print(getwd())
 map_data <- readRDS(
  file.path(DATA_DIR,
     "Reviewer_Representation_Map_Data_Figures.rds"
