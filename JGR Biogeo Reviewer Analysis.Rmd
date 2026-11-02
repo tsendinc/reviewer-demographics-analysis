@@ -65,9 +65,17 @@ Marguerite A. Xenopoulos\textsuperscript{5}
 
 \vspace{0.5cm}
 
+```{r text-stats}
+
+# Read in data to calculate numbers given in results, e.g. 25,559; 39.4%; etc.
+# Create strings with the formatted results so that we can use them inline below
+# For example (except the 25559 would come directly from the data):
+total_invited <- format(25559, big.mark = ",")
+```
+
 # Abstract
 
-The peer review process is a core part of modern-day science but there are continued concerns over equity, implicit bias, conflicts of interest, and other issues. Databases assembled by journals and publishers allow us to test for and quantify the presence of such distorting factors. We examined reviewer invitation patterns and acceptance behavior for *JGR: Biogeosciences* between 2020 and 2025, based on 25,559 reviewer invitations and the subsequent editorial decisions. Most invited reviewers were concentrated in North America, Europe, and East Asia; most reviewers identified as white and were based in Europe or North America; and male reviewers outnumbered female reviewers by roughly two to one. We found little evidence of a systematic bias driven by reviewer demography in acceptance decisions. However, author-suggested reviewers gave significantly more positive recommendations, consistent with many previous studies; and reviewers from the same geographic region as the lead author also gave notably more positive evaluations. In summary, while there are encouraging aspects to these data, *JGR: Biogeosciences*' reviewer community remains substantially less geographically diverse than the authorship community it serves. We encourage editors of all journals to be cautious in using author-suggested reviewers and consider geographic diversity as a criterion when conducting the peer-review process. \clearpage \pagenumbering{arabic} \newpage
+The peer review process is a core part of modern-day science but there are continued concerns over equity, implicit bias, conflicts of interest, and other issues. Databases assembled by journals and publishers allow us to test for and quantify the presence of such distorting factors. We examined reviewer invitation patterns and acceptance behavior for *JGR: Biogeosciences* between 2020 and 2025, based on `r total_invited` reviewer invitations and the subsequent editorial decisions. Most invited reviewers were concentrated in North America, Europe, and East Asia; most reviewers identified as white and were based in Europe or North America; and male reviewers outnumbered female reviewers by roughly two to one. We found little evidence of a systematic bias driven by reviewer demography in acceptance decisions. However, author-suggested reviewers gave significantly more positive recommendations, consistent with many previous studies; and reviewers from the same geographic region as the lead author also gave notably more positive evaluations. In summary, while there are encouraging aspects to these data, *JGR: Biogeosciences*' reviewer community remains substantially less geographically diverse than the authorship community it serves. We encourage editors of all journals to be cautious in using author-suggested reviewers and consider geographic diversity as a criterion when conducting the peer-review process. \clearpage \pagenumbering{arabic} \newpage
 
 # Introduction
 
@@ -85,7 +93,7 @@ We examined reviewer invitation patterns and acceptance behavior for *JGR:B* bet
 
 # Results and discussion
 
-Across 25,559 invitations in the 2020-2025 time period, 7,539 were accepted (39.4%). Most invited reviewers were concentrated in North America, Europe, and East Asia; most reviewers identified as white and were based in Europe or North America; and male reviewers outnumbered female reviewers by roughly two to one (EXACT NUMBERS). Reviewer invitations were most commonly sent to scientists in the USA (10,215 or 45.8%), China (2,702 or 12.1%), and Canada (1,380 or 6.2%). Like many journals, *JGR:B* has invested significantly in training with respect to unconscious bias and other issues [@Xenopoulos2023-ye], and, while keeping in mind that absence of evidence is not evidence of absence, we are gratified over some negative results.
+Across `r total_invited` invitations in the 2020-2025 time period, 7,539 were accepted (39.4%). Most invited reviewers were concentrated in North America, Europe, and East Asia; most reviewers identified as white and were based in Europe or North America; and male reviewers outnumbered female reviewers by roughly two to one (EXACT NUMBERS). Reviewer invitations were most commonly sent to scientists in the USA (10,215 or 45.8%), China (2,702 or 12.1%), and Canada (1,380 or 6.2%). Like many journals, *JGR:B* has invested significantly in training with respect to unconscious bias and other issues [@Xenopoulos2023-ye], and, while keeping in mind that absence of evidence is not evidence of absence, we are gratified over some negative results.
 
 1.  No difference in gender/region recommendations, etc.
 2.  Little evidence of systematic decision bias from reviewer pool skew (see below)
