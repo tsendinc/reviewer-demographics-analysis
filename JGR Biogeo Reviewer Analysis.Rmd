@@ -72,6 +72,18 @@ make_num <- function(x) format(x, big.mark = ",")
 make_frac <- function(x) format(x, digits = 2, nsmall = 2)
 
 # General invite/accept statistics
+figure1_data <- read_excel(
+ file.path(DATA_DIR,
+    "Figure 1 Data.xlsx" # numbering here is Tuba's former one
+  )
+)
+
+total_invited_num <- sum(figure1_data$n)
+total_invited <- make_num(total_invited_num)
+total_accepted_num <- figure1_data[figure1_data$invitation_response == "Accepted", "n"] |> pull()
+total_accepted <- make_num(total_accepted_num)
+
+total_accept_pct <- make_pct(total_accepted_num / total_invited_num)
 
 # Reviewer invitation acceptance rates by reviewer region
 figure2_data <- read_excel(
@@ -80,10 +92,6 @@ figure2_data <- read_excel(
   )
 )
 
-total_invited <- sum(figure2_data$total) |> make_num()
-total_accepted <- sum(figure2_data$accepted) |> make_num()
-total_accept_pct <- (sum(figure2_data$accepted) / 
-                       sum(figure2_data$total)) |> make_pct()
 
 uscan <- which(figure2_data$reviewer_region == "US/Can")
 uscan_invited <- figure2_data$total[uscan] |> make_num()
@@ -234,7 +242,7 @@ All analyses were conducted using R v4.6.2 [@R-Core-Team2026-hf].
 # Results and Discussion
 
 Across `r total_invited` reviewer invitations in the 2020-2025 time period, `r sum(figure2_data$accepted)` were accepted, an overall rate of `r total_accept_pct`%.
-Reviewer invitations were most commonly sent to scientists in the USA or Canada (`r uscan_invited` or `r uscan_inv_pct`% of the total), Europe (`r europe_invited`, `r europe_inv_pct`%), and China (`r china_invited`, `r china_inv_pct`%).
+Of potential reviewers who provided geographic region of origin, invitations were most commonly sent to scientists in the USA or Canada (`r uscan_invited` or `r uscan_inv_pct`% of the total), Europe (`r europe_invited`, `r europe_inv_pct`%), and China (`r china_invited`, `r china_inv_pct`%).
 Most reviewers identified as white and were based in Europe or North America.
 Men outnumbered women by roughly two to one (`r men_invited` versus `r women_invited`) among invited reviewers who reported a self-identified gender; there was no gender difference in acceptance rate. (We note, however, that both gender and region are self-reported in this analysis, with high no-report rates.)
 
