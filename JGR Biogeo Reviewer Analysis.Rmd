@@ -43,6 +43,7 @@ library(ordinal)
 library(broom)
 # Visualization
 library(ggplot2)
+theme_set(theme_minimal())
 library(flextable)
 ```
 
@@ -255,7 +256,7 @@ pretty_p <- function(p)
           paste("P =", format(p, digits = 3, nsmall = 3)))
 ```
 
-There was a striking same-region effect (**Figure \ref{fig:figure3}**) in which reviewers from the same region as the authors gave more favorable assessments. In a proportional-odds logistic regression model (**Table \ref{table:table1}**), the same-region effect was not significant for *Accept*
+There was a striking same-region effect (**Figure \ref{fig:figure3}**) WHY IS THIS NOT CORRECT in which reviewers from the same region as the authors gave more favorable assessments. In a proportional-odds logistic regression model (**Table \ref{table:table1}**), the same-region effect was not significant for *Accept*
 versus other recommendations (`r pretty_p(model4_p["author_suggested_num:same_region_num"])`),
 but it was highly significant (P < 0.001) for all other reviewer recommendations levels. This is consistent with author perceptions in a recent report, in which “country-related bias (62%) was the most commonly perceived bias” [@Dhand2026-fj], and with journal-specific analyses [@Fox2017-gb].
 
@@ -305,7 +306,7 @@ In Models 2–4, the proportional-odds assumption is relaxed for *Same Region*, 
 
 ````{=tex}
 \begin{table}[H]
-\caption{Summary of proportional-odds logistic regression models.}
+\caption{}
 
 ```{r make-table1}
 terms_to_keep <- c(
@@ -450,16 +451,15 @@ flextable(regression_table) |>
 \end{table}
 ````
 
+\newpage
 
-\ref{table:table1}
+## Figure 1
 
-
-## Figure 1. Invited Reviewer Representation by Country
+**Invited reviewer representation ratios by country.** Orange indicates countries with invited reviewers but no submissions. Green indicates countries with submissions but no invited reviewers. Grey indicates countries with neither submissions nor invited reviewers.
 
 ````{=tex}
 \begin{figure}[H]
 \centering
-\caption{Invited reviewer representation by country.}
 
 ```{r figure1, fig.width=12, fig.height=6, fig.cap=NULL, out.width="100%"}
 p <- ggplot() +
@@ -496,10 +496,6 @@ p <- ggplot() +
     labels = seq(0, 2, by = 0.5),
     name = "Reviewer Representation Ratio"
   ) +
-  labs(
-    title = "Invited Reviewer Representation by Country",
-    subtitle = "Invited Reviewer share relative to submission share"
-  ) +
   theme_void() +
   theme(
     plot.title = element_text(size = 13, face = "bold", margin = margin(b = 1)),
@@ -528,18 +524,16 @@ p <- ggplot() +
 p
 ```
 
-\vspace{0.2cm}
-
-\noindent\parbox{\linewidth}{
-\footnotesize
-\textit{Note.} Orange indicates countries with invited reviewers but no submissions. Green indicates countries with submissions but no invited reviewers. Grey indicates countries with neither submissions nor invited reviewers.
-}
 \label{fig:figure1}
 
 \end{figure}
 ````
 
-## Figure 2. Reviewer Invitation Acceptance Rate by Reviewer Region, 2020–2025
+\newpage
+
+## Figure 2
+
+**Reviewer invitation acceptance rates by reviewer region, 2020–2025.** Error bars indicate 95\% Wilson confidence intervals. N represents the number of accepted reviewer invitations in each region.
 
 ```{r figure2-data, include=FALSE}
 # Calculate 95% Wilson confidence intervals
@@ -572,7 +566,7 @@ figure2_data <- figure2_data |>
 ````{=tex}
 \begin{figure}[H]
 \centering
-\caption{Reviewer Invitation Acceptance Rate by Reviewer Region, 2020--2025.}
+\caption{Reviewer invitation acceptance rates by reviewer region}
 
 ```{r figure2-plot, fig.width=12, fig.height=7, fig.cap=NULL, out.width="100%"}
 fig2 <- ggplot(
@@ -605,132 +599,65 @@ fig2 <- ggplot(
   labs(
     x = NULL,
     y = "Reviewer Invitation Acceptance Rate"
-  ) +
-  theme_minimal(base_size = 12) +
-  theme(
-    legend.position = "none",
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor = element_blank(),
-    axis.text.x = element_text(
-      size = 14,
-      lineheight = 0.9
-    ),
-    axis.title.y = element_text(size = 12)
   )
 
 fig2
 ```
 
-\vspace{0.2cm}
-
-\noindent\parbox{\linewidth}{
-\footnotesize
-\textit{Note.} Error bars indicate 95\% Wilson confidence intervals. N represents the number of accepted reviewer invitations in each region.
-}
 \label{fig:figure2}
 \end{figure}
 ````
 
-## Figure 3. Reviewer Recommendations by Author Region, 2020–2025
+\newpage
+
+## Figure 3
+
+**Reviewer recommendations by author region, 2020–2025.** Error bars represent 95\% Wilson confidence intervals for the reviewer invitation acceptance rate. N indicates the number of accepted reviewer invitations in each author region.
 
 ```{r figure3-data, include=FALSE}
-# Import data
-figure2_data <- read_excel(
- file.path(DATA_DIR,
-    "Figure 4 Data.xlsx"
-  )
-)
 
 # Calculate 95% Wilson confidence intervals
 ci <- binom.confint(
-  x = figure2_data$accepted,
-  n = figure2_data$total,
+  x = figure3_data$decision_count,
+  n = figure3_data$total,
   methods = "wilson",
   conf.level = 0.95
 )
 
-figure2_data <- figure2_data |>
+figure3_data <- figure3_data |>
   mutate(
     lower = ci$lower,
     upper = ci$upper
-  ) |>
-  arrange(desc(accepted)) |>
-  mutate(
-    region_label = paste0(
-      str_wrap(author_region, width = 12),
-      "\nN = ", scales::comma(accepted)
-    ),
-    region_label = factor(
-      region_label,
-      levels = region_label
-    )
   )
 ```
 
 ````{=tex}
 \begin{figure}[H]
 \centering
-\caption{Reviewer Invitation Acceptance Rate by Author Region, 2020--2025.}
+\caption{Reviewer recommendations by author region}
 
 ```{r figure3-plot, fig.width=12, fig.height=7, fig.cap=NULL, out.width="100%"}
-fig2 <- ggplot(
-  figure2_data,
+fig3 <- ggplot(
+  figure3_data,
   aes(
-    x = region_label,
-    y = acceptance_rate
+    x = region_match,
+    y = decision_rate,
+    fill = region_match,
   )
 ) +
-  geom_col(
-    width = 0.65,
-    fill = "#009E73"
-  ) +
+  geom_col() +
   geom_errorbar(
-    aes(
-      ymin = lower,
-      ymax = upper
-    ),
+    aes(ymin = lower, ymax = upper),
     width = 0.15,
     linewidth = 0.5
   ) +
-  geom_text(
-    aes(
-      label = scales::percent(
-        acceptance_rate,
-        accuracy = 0.1
-      )
-    ),
-    vjust = -1.4,
-    size = 4
-  ) +
-  scale_y_continuous(
-    labels = scales::percent_format(accuracy = 1),
-    expand = expansion(mult = c(0, 0.12))
-  ) +
-  labs(
-    x = NULL,
-    y = "Reviewer Invitation Acceptance Rate"
-  ) +
-  theme_minimal(base_size = 12) +
-  theme(
-    legend.position = "none",
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor = element_blank(),
-    axis.text.x = element_text(
-      size = 14,
-      lineheight = 0.9
-    ),
-    axis.title.y = element_text(size = 12)
-  )
+  facet_grid(~decision_type)
 
-fig2
+fig3
 ```
 
 \vspace{0.2cm}
 
-\noindent\parbox{\linewidth}{
-\footnotesize
-\textit{Note.} Error bars represent 95\% Wilson confidence intervals for the reviewer invitation acceptance rate. N indicates the number of accepted reviewer invitations in each author region.
-}
 \label{fig:figure3}
 
 \end{figure}
