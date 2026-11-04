@@ -1,5 +1,5 @@
 ---
-title: 'JGR: Biogeosciences Reviewer Demographics Editorial'
+title: 'Exploring the effects of demography, geography, and author recommendations in the *JGR: Biogeosciences* peer review process'
 author: ''
 date: ''
 output:
@@ -11,6 +11,8 @@ output:
   html_document:
     toc: false
     df_print: paged
+  word_document:
+    toc: false
 bibliography: references.bib
 fontsize: 11pt
 geometry: margin=1in
@@ -43,7 +45,7 @@ library(ordinal)
 library(broom)
 # Visualization
 library(ggplot2)
-theme_set(theme_minimal())
+theme_set(theme_minimal(base_size = 20))
 library(flextable)
 ```
 
@@ -216,13 +218,13 @@ Peer review, in which a manuscript describing scientific findings is assessed an
 
 There are known problems with the peer review system, however. These include the high variability between reviewers [@Marsh2007-mm]; implicit bias, in which unconscious stereotypes based on race, gender, country of origin, and other factors distort the assessment of manuscript quality and novelty [@Parker2018-kh]; country-level equity and structural imbalances [e.g., @Kim2022-lq]; the inefficiency of the process; and its inability to detect scientific fraud [@Crocker2011-oi]. These are subset of broader concerns around improving the strength, fairness, and equity of access in different fields of research [@Lee2013-fw] that have been addressed by previous *Journal of Geophysical Research: Biogeosciences* (*JGR:B*) editorials [@Murphy2026-ht; @Xenopoulos2023-ye; @Xenopoulos2024-pg]. Traditionally, however, it has been difficult to quantify the extent and impact of these potential biases and problems in the peer-review process.
 
-The *JGR:B* editorial team, and the American Geophysical Union more broadly, have a strong interest in using quantitative data to understand the efficiency, equity, fairness, and robustness of the journal’s review process. Such bibliometric analyses leverage publisher databases of submissions, review invitations and recommendations, and final manuscript outcome to quantify these issues. We used such data to examine reviewer invitation patterns and acceptance behavior for *JGR:B* across `r total_invited` reviewer invitations between 2020 and 2025, focusing in particular on geographic, racial and gender distribution, and testing the impact of factors such as reviewer-author region match and preferred (i.e., suggested by authors) reviewers.
+The *JGR:B* editorial team, and the American Geophysical Union (AGU) more broadly, have a strong interest in using quantitative data to understand the efficiency, equity, fairness, and robustness of the journal’s review process. Such bibliometric analyses leverage publisher databases of submissions, review invitations and recommendations, and final manuscript outcome to quantify these issues. We used such data to examine reviewer invitation patterns and acceptance behavior for *JGR:B* across `r total_invited` reviewer invitations between 2020 and 2025, focusing in particular on geographic, racial and gender distribution, and testing the impact of factors such as reviewer-author region match and preferred (i.e., suggested by authors) reviewers.
 
 # Methods
 
 Manuscripts submitted to *JGR:B* are first screened by the Editor in Chief, who assesses fit (relevance to the journal's focus) and looks for conflicts of interest and/or warning flags. Concurrently, AGU support staff check data availability and technical requirements. Manuscripts are then assigned to one of four Editors; after reading the submission, they either make an immediate decision or, more commonly, assign it to an Associate Editor (AE) to handle the peer-review process. AEs can decline to send a manuscript out for review, but generally invite potential reviewers, drawing from author suggestions, their domain knowledge, and/or subject searches. 
 
-We examined reviewer invitation patterns and acceptance behavior for *JGR:B* between 2020 and 2025, based on data downloaded from the AGU journal database GEMS on February 27, 2026. The unit of analysis was the reviewer-manuscript pair: each observation reflects a single invitation to a potential reviewer for a specific manuscript. We summarized geographic, racial and gender distribution across submissions, looking at the effect of reviewer-author region match and author-suggested reviewers. An important metric that we computed and examined was the “reviewer representation ratio,” reviewer invitations and acceptances normalized by country submissions (excluding desk rejections). For example, if country A had twice as many reviewer invitations as country B, but it also had four times as many submissions to the journal, its researchers were in fact being under-invited as reviewers during this time period. This was only computed for countries with \>X submissions. 
+We examined reviewer invitation patterns and acceptance behavior for *JGR:B* between 2020 and 2025, based on data downloaded from the AGU journal database GEMS on February 27, 2026. The unit of analysis was the reviewer-manuscript pair: each observation reflects a single invitation to a potential reviewer for a specific manuscript. We summarized geographic, racial and gender distribution across submissions, looking at the effect of reviewer-author region match and author-suggested reviewers. An important metric that we computed and examined was the “reviewer representation ratio,” reviewer invitations and acceptances normalized by country submissions (excluding desk rejections). For example, if country A had twice as many reviewer invitations as country B, but it also had four times as many submissions to the journal, its researchers were in fact being under-invited as reviewers during this time period. This was only computed for countries with \>X submissions. TODO TUBA?
 
 Our initial examination of this data suggested a strong same-region effect, in which reviewers from the same geographic region as the lead author tended to give more positive recommendation. To assess the robustness of this putative effect, we used a partial proportional-odds logistic regression. This nonparametric approach is appropriate for models in which the dependent variable is categorical and ranked [@McCullagh1980-wn]. 
 Reviewer recommendations were ranked from least to most favorable (reject < major revision < minor revision < accept) and then the *ordinal* package version `r packageVersion("ordinal")` [@Christensen2026-uy] was used to fit four model specifications: (1) outcome as a function of author-suggested reviewers only; (2) same-region reviewers only; (3) an additive both with both effects; and (4) an interactive model with both effects.
@@ -231,18 +233,16 @@ All analyses were conducted using R v4.6.2 [@R-Core-Team2026-hf].
 
 # Results and Discussion
 
-Across `r total_invited` invitations in the 2020-2025 time period, `r sum(figure2_data$accepted)` were accepted, an overall rate of `r total_accept_pct`%.
+Across `r total_invited` reviewer invitations in the 2020-2025 time period, `r sum(figure2_data$accepted)` were accepted, an overall rate of `r total_accept_pct`%.
 Reviewer invitations were most commonly sent to scientists in the USA or Canada (`r uscan_invited` or `r uscan_inv_pct`% of the total), Europe (`r europe_invited`, `r europe_inv_pct`%), and China (`r china_invited`, `r china_inv_pct`%).
 Most reviewers identified as white and were based in Europe or North America.
-Men outnumbered women by roughly two to one (`r men_invited` versus `r women_invited`) among invited reviewers who reported a self-identified gender; there was no gender difference in acceptance rate.
+Men outnumbered women by roughly two to one (`r men_invited` versus `r women_invited`) among invited reviewers who reported a self-identified gender; there was no gender difference in acceptance rate. (We note, however, that both gender and region are self-reported in this analysis, with high no-report rates.)
 
 Like many journals, *JGR:B* has invested significantly in training with respect to unconscious bias and other issues [@Xenopoulos2023-ye], and, while keeping in mind that absence of evidence is not evidence of absence, we are gratified over some negative results. Neither author gender nor region of the lead author was a significant predictor of reviewer recommendation, and in general there was little evidence of systematic decision bias from the geographic skew of the reviewer pool skew.
 
-However, there was a sustained mismatch between the geography of submissions and that of reviewers. We computed a “reviewer representation ratio,” reviewer invitations divided by submissions, for each geographic country (**Figure \ref{fig:figure1}**). The US (`r usa_ratio`), Canada (`r canada_ratio`), and much of Western Europe generally had reviewer representation ratios >= 1, i.e. these countries received a larger share of reviewer invitations than would be expected based on their share of submissions. Conversely, China (`r china_ratio`), India (`r india_ratio`), Mexico, Russia, and several Eastern European countries received a smaller share of reviewer invitations relative to their submissions (i.e., a ratio < 1). 
+However, there was a sustained mismatch between the geography of submissions and that of reviewers. We computed a “reviewer representation ratio,” reviewer invitations divided by submissions, excluding desk rejections, for each geographic country (**Figure \ref{fig:figure1}**). The US (`r usa_ratio`), Canada (`r canada_ratio`), and much of Western Europe generally had reviewer representation ratios >= 1, i.e. these countries received a larger share of reviewer invitations than would be expected based on their share of submissions. Conversely, China (`r china_ratio`), India (`r india_ratio`), Mexico, Russia, and several Eastern European countries received a smaller share of reviewer invitations relative to their submissions (i.e., a ratio < 1). 
 
-This was true even though Chinese reviewers are more likely to accept (**Figure \ref{fig:figure2}**). Overall, Chinese researchers had the highest acceptance rate (48%), followed by those from Africa (35%) and other countries in Asia (34%). The US/Canada (31%) and Mexico/Central/South America (30%) regions fell into a middle range.
-
-Overall, there was a clear inverse pattern between volume and responsiveness: high-volume regions such as US/Canada and Europe exhibited lower acceptance rates, while lower volume regions such as China and Africa had higher rates. The small sample sizes of some regions (especially Africa and Latin America) mean those higher rates should be interpreted cautiously, however.
+This was true even though Chinese reviewers are more likely to accept (**Figure \ref{fig:figure2}**). Overall, Chinese researchers had the highest acceptance rate (48%), followed by those from Africa (35%) and other countries in Asia (34%). The US/Canada (31%) and Mexico/Central/South America (30%) regions fell into a middle range. Overall, there was a clear inverse pattern between volume and responsiveness: high-volume regions such as US/Canada and Europe exhibited lower acceptance rates, while lower volume regions such as China and Africa had higher rates. The small sample sizes of some regions (especially Africa and Latin America) mean those higher rates should be interpreted cautiously, however.
 
 ```{r model4-summary, include=FALSE}
 model4_smry <- broom::tidy(model4)
@@ -256,7 +256,7 @@ pretty_p <- function(p)
           paste("P =", format(p, digits = 3, nsmall = 3)))
 ```
 
-There was a striking same-region effect (**Figure \ref{fig:figure3}**) WHY IS THIS NOT CORRECT in which reviewers from the same region as the authors gave more favorable assessments. In a proportional-odds logistic regression model (**Table \ref{table:table1}**), the same-region effect was not significant for *Accept*
+There was a striking same-region effect (**Figure \ref{fig:figure3}**) in which reviewers from the same region as the authors gave more favorable assessments. In a proportional-odds logistic regression model (**Table \ref{table:table1}**), the same-region effect was not significant for *Accept*
 versus other recommendations (`r pretty_p(model4_p["author_suggested_num:same_region_num"])`),
 but it was highly significant (P < 0.001) for all other reviewer recommendations levels. This is consistent with author perceptions in a recent report, in which “country-related bias (62%) was the most commonly perceived bias” [@Dhand2026-fj], and with journal-specific analyses [@Fox2017-gb].
 
@@ -264,22 +264,20 @@ Finally, author-suggested reviewers gave more favorable recommendations. Such �
 
 # Conclusions
 
+Science is changing
 
-3.  Caveats: gender and region are self-reported with high no-report rates
+* Importance of working towards fair, efficient, and inclusive scientific journals
+* Rise of China’s science over the last generation — but Chinese scientists not being invited as reviewers, or editors, at rates commensurate with their submissions
+* ‘Old guard’ effect of editors using known (generally western) reviewers
+* We (JGR:B) have started ECEFs to train the next generation of AEs. This may be a good idea for (co-)reviewers, too.
 
+Recommendations for the community
 
-6.  Importance of working towards fair, efficient, and inclusive scientific journals
-7.  Importance of balancing author-suggested reviewers with non-suggested ones
-8.  Rise of China’s science over the last generation — but Chinese scientists not being invited as reviewers, or editors, at rates commensurate with their submissions
+* Importance of balancing author-suggested reviewers with non-suggested ones
+* Problem with identifying Chinese reviewers with alphabetic names. Potential solutions: provide Chinese characters or ORCID
+* Given the overall higher willingness of Chinese reviewers to accept invitations, we encourage AEs and Editors to explore their potential as reviewers.
+* We also encourage AEs to add and mix reviewers not suggested by the authors and from different regions to ensure openness and fairness.
 
-
-<!-- -->
-
-a.  ‘Old guard’ effect of editors using known (generally western) reviewers
-b.  Problem with identifying Chinese reviewers with alphabetic names. Potential solutions: provide Chinese characters or ORCID
-c.  Given the overall higher willingness of Chinese reviewers to accept invitations, we encourage AEs and Editors to explore their potential as reviewers.
-d.  We (JGR:B) have started ECEFs to train the next generation of AEs. This may be a good idea for (co-)reviewers, too.
-e.  We also encourage AEs to add and mix reviewers not suggested by the authors and from different regions to ensure openness and fairness.
 
 # Data availability
 
@@ -460,6 +458,7 @@ flextable(regression_table) |>
 ````{=tex}
 \begin{figure}[H]
 \centering
+\caption{Invited reviewer representation ratios by country}
 
 ```{r figure1, fig.width=12, fig.height=6, fig.cap=NULL, out.width="100%"}
 p <- ggplot() +
@@ -500,8 +499,6 @@ p <- ggplot() +
   theme(
     plot.title = element_text(size = 13, face = "bold", margin = margin(b = 1)),
     plot.subtitle = element_text(size = 9, margin = margin(b = 0)),
-    legend.title = element_text(size = 8),
-    legend.text = element_text(size = 7),
     plot.caption = element_text(size = 8.5, color = "grey40", hjust = 0),
     legend.position = "bottom",
     legend.key.width = unit(1.6, "cm"),
@@ -598,7 +595,7 @@ fig2 <- ggplot(
   ) +
   labs(
     x = NULL,
-    y = "Reviewer Invitation Acceptance Rate"
+    y = "Reviewer invitation acceptance rate"
   )
 
 fig2
@@ -627,7 +624,8 @@ ci <- binom.confint(
 figure3_data <- figure3_data |>
   mutate(
     lower = ci$lower,
-    upper = ci$upper
+    upper = ci$upper,
+    region_match = gsub(" ", "\n", region_match)
   )
 ```
 
@@ -651,6 +649,9 @@ fig3 <- ggplot(
     width = 0.15,
     linewidth = 0.5
   ) +
+  scale_fill_discrete(guide = "none") +
+  xlab("") +
+  ylab("Reviewer recommendation rate") +
   facet_grid(~decision_type)
 
 fig3
