@@ -83,7 +83,7 @@ total_invited <- format(25559, big.mark = ",")
 agreedreviewersregression_data <- read_excel(file.path(DATA_DIR,"agreedreviewersregression_data.xlsx"))
 
 # Dependent Variable: Higher categories = more favorable recommendation
-agreedreviewersregression_data <- agreedreviewersregression_data %>%
+agreedreviewersregression_data <- agreedreviewersregression_data |>
   mutate(
     reviewer_rec = factor(
       reviewer_rec,
@@ -180,7 +180,7 @@ pretty_p <- function(p) if_else(p < 0.001,
 
 ```
 
-There was also a striking same-region effect (**Figure \ref{fig:figure3}**) in which reviewers from the same region as the authors give more favorable assessments. In a propotional odds model (Table \@ref(tab:table1)), the same-region effect was not significant for *Accept*
+There was also a striking same-region effect (**Figure \ref{fig:figure3}**) in which reviewers from the same region as the authors give more favorable assessments. In a propotional odds model (**Table \ref{table:table1}**), the same-region effect was not significant for *Accept*
 versus other recommendations (`r pretty_p(model4_p["author_suggested_num:same_region_num"])`),
 but it was highly significant (P < 0.001) for all other reviewer recommendations levels.
 
@@ -238,9 +238,11 @@ Model 1 is a proportional-odds ordinal logistic regression.
 In Models 2–4, the proportional-odds assumption is relaxed for *Same Region*, allowing its effect to vary across recommendation thresholds.
 *Same Region* coefficients are sign-reversed so that positive values and odds ratios above 1 indicate a greater likelihood of a more favorable recommendation.
 
-```{r table1}
+````{=tex}
+\begin{table}[H]
+\caption{Summary of proportional-odds logistic regression models.}
 
-# REGRESSION TABLE
+```{r make-table1}
 terms_to_keep <- c(
   "author_suggested_num",
   "Reject|Major Revision.same_region_num",
@@ -283,8 +285,8 @@ get_model_results <- function(model, model_name) {
   x$Estimate[x$Variable %in% same_region_terms] <-
     -x$Estimate[x$Variable %in% same_region_terms]
   
-  x %>%
-    filter(Variable %in% terms_to_keep) %>%
+  x |>
+    filter(Variable %in% terms_to_keep) |>
     mutate(
       Stars = case_when(
         `Pr(>|z|)` < .001 ~ "***",
@@ -309,7 +311,7 @@ get_model_results <- function(model, model_name) {
       Variable = recode(Variable, !!!variable_labels),
       
       Model = model_name
-    ) %>%
+    ) |>
     select(Variable, Model, Result)
 }
 
@@ -320,18 +322,18 @@ results <- dplyr::bind_rows(
   get_model_results(model4, "Model 4")
 )
 
-regression_table <- results %>%
+regression_table <- results |>
   pivot_wider(
     names_from = Model,
     values_from = Result
-  ) %>%
+  ) |>
   mutate(
     Variable = factor(
       Variable,
       levels = unname(variable_labels)
     )
-  ) %>%
-  arrange(Variable) %>%
+  ) |>
+  arrange(Variable) |>
   mutate(Variable = as.character(Variable))
 
 stats <- data.frame(
@@ -365,19 +367,26 @@ regression_table <- dplyr::bind_rows(
   stats
 )
 
-
-flextable(regression_table) %>%
+flextable(regression_table) |>
   fit_columns(max_width = 6) |> 
   align(
     j = 2:5,
     align = "center",
     part = "all"
-  ) %>%
+  ) |>
   bold(part = "header") |> 
   add_footer_lines(
     values = "*** p < .001; ** p < .01; * p < .05"
   )
+  
 ```
+\label{table:table1}
+
+\end{table}
+````
+
+
+\ref{table:table1}
 
 
 ## Figure 1. Invited Reviewer Representation by Country
@@ -484,12 +493,12 @@ ci <- binom.confint(
 )
 
 # Prepare data
-figure2_data <- figure2_data %>%
+figure2_data <- figure2_data |>
   mutate(
     lower = ci$lower,
     upper = ci$upper
-  ) %>%
-  arrange(desc(accepted)) %>%
+  ) |>
+  arrange(desc(accepted)) |>
   mutate(
     region_label = paste0(
       str_wrap(reviewer_region, width = 12),
@@ -582,12 +591,12 @@ ci <- binom.confint(
   conf.level = 0.95
 )
 
-figure2_data <- figure2_data %>%
+figure2_data <- figure2_data |>
   mutate(
     lower = ci$lower,
     upper = ci$upper
-  ) %>%
-  arrange(desc(accepted)) %>%
+  ) |>
+  arrange(desc(accepted)) |>
   mutate(
     region_label = paste0(
       str_wrap(author_region, width = 12),
