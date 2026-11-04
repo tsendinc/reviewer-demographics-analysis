@@ -33,17 +33,18 @@ knitr::opts_chunk$set(
 
 DATA_DIR <- "Datasets/"
 
+# Data
 library(readxl)
 library(stringr)
-library(binom)
 library(dplyr)
-library(ggplot2)
-library(scales)
 library(tidyr)
-library(gridExtra)
+# Statistics
+library(binom)
 library(ordinal)
-library(flextable)
 library(broom)
+# Visualization
+library(ggplot2)
+library(flextable)
 ```
 
 \begin{center}
@@ -151,7 +152,14 @@ The *JGR:B* editorial team, and the American Geophysical Union more broadly, has
 
 Manuscripts submitted to *JGR:B* are first screened by the Editor in Chief, who assesses journal fit and looks for conflicts and/or warning flags, and AGU staff, who check data availability and technical requirements. Manuscripts are then assigned to one of four Editors; after reading the submission, they either make an immediate decision or, more commonly, assign it to an Associate Editor (AE) to handle the peer-review process. AEs can decline to send a manuscript out for review, but generally invite potential reviewers, drawing from author suggestions, their domain knowledge, and/or subject searches. Author-suggested reviewers leverage authors’ knowledge of their field to identify people most suited to assess the quality and importance of the submitted manuscript; however, authors have—at least in theory—an incentive to suggest reviewers who will provide positive reviews, and many journals have moved away from this practice [@Acuna2022-jx].
 
-We examined reviewer invitation patterns and acceptance behavior for *JGR:B* between 2020 and 2025, based on data downloaded from the AGU journal database GEMS on February 27, 2026. The unit of analysis was the reviewer-manuscript pair: each observation reflects a single invitation to a potential reviewer for a specific manuscript. We summarized geographic, racial and gender distribution across submissions, looking at the effect of reviewer-author region match and author-suggested reviewers. An important metric that we examined was the “reviewer representation ratio,” which we defined as reviewer invitations and acceptances normalized by country submissions (excluding desk rejections). For example, if country A had twice as many reviewer invitations as country B, but it also had four times as many submissions to the journal, its researchers were in fact being under-invited as reviewers during this time period. This was only computed for countries with \>X submissions. All analyses were conducted using R v4.6.2 [@R-Core-Team2026-hf].
+We examined reviewer invitation patterns and acceptance behavior for *JGR:B* between 2020 and 2025, based on data downloaded from the AGU journal database GEMS on February 27, 2026. The unit of analysis was the reviewer-manuscript pair: each observation reflects a single invitation to a potential reviewer for a specific manuscript. We summarized geographic, racial and gender distribution across submissions, looking at the effect of reviewer-author region match and author-suggested reviewers. An important metric that we examined was the “reviewer representation ratio,” which we defined as reviewer invitations and acceptances normalized by country submissions (excluding desk rejections). For example, if country A had twice as many reviewer invitations as country B, but it also had four times as many submissions to the journal, its researchers were in fact being under-invited as reviewers during this time period. This was only computed for countries with \>X submissions. 
+
+To assess the impact of this putative same-region effect, we used a partial
+proportional-odds logistic regression [@McCullagh1980-wn], a nonparametric
+approach is appropriate for models in which the dependent variable is categorical and ranked. 
+Reviewer recommendations were ranked from least to most favorable (reject < major revision < minor revision < accept) and then the *ordinal* package version `r packageVersion("ordinal")` [@Christensen2026-uy] was used to fit four model specifications: (1) outcome as a function of author-suggested reviewers only; (2) same-region reviewers only; (3) an additive both with both effects; and (4) an interactive model with both effects.
+
+All analyses were conducted using R v4.6.2 [@R-Core-Team2026-hf].
 
 # Results and discussion
 
@@ -204,7 +212,7 @@ e.  We also encourage AEs to add and mix reviewers not suggested by the authors 
 
 # Data availability
 
-All data and code needed to reproduce the results shown here are available at <https://github.com/tsendinc/reviewer-demographics-analysis> and permanently archived at TODO.
+All data and code needed to reproduce our results are available at https://github.com/tsendinc/reviewer-demographics-analysis and permanently archived at *TODO-AFTER-ACCEPT*.
 
 # Acknowledgments
 
