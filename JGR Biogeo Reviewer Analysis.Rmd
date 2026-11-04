@@ -294,9 +294,9 @@ Acknowledgments
 
 \newpage
 
-## Table 1. Proportional-odds logistic regression models testing same-region effect on reviewer recommendations.
+## Table 1
 
-Coefficients are reported as log odds. 
+**Proportional-odds logistic regression models testing same-region effect on reviewer recommendations.** Coefficients are reported as log odds. 
 Standard errors are reported in parentheses and odds ratios in brackets.
 Model 1 is a proportional-odds ordinal logistic regression.
 In Models 2–4, the proportional-odds assumption is relaxed for *Same Region*, allowing its effect to vary across recommendation thresholds.
@@ -458,7 +458,7 @@ flextable(regression_table) |>
 ````{=tex}
 \begin{figure}[H]
 \centering
-\caption{Invited reviewer representation ratios by country}
+\caption{}
 
 ```{r figure1, fig.width=12, fig.height=6, fig.cap=NULL, out.width="100%"}
 p <- ggplot() +
@@ -563,7 +563,7 @@ figure2_data <- figure2_data |>
 ````{=tex}
 \begin{figure}[H]
 \centering
-\caption{Reviewer invitation acceptance rates by reviewer region}
+\caption{}
 
 ```{r figure2-plot, fig.width=12, fig.height=7, fig.cap=NULL, out.width="100%"}
 fig2 <- ggplot(
@@ -609,7 +609,7 @@ fig2
 
 ## Figure 3
 
-**Reviewer recommendations by author region, 2020–2025.** Error bars represent 95\% Wilson confidence intervals for the reviewer invitation acceptance rate. N indicates the number of accepted reviewer invitations in each author region.
+**Reviewer recommendation rates (Accept, Major Revision, Minor Revision, Reject) by whether the revision and lead author were from the same geographic region, 2020–2025.** Error bars represent 95\% Wilson confidence intervals for the reviewer recommendation rate.
 
 ```{r figure3-data, include=FALSE}
 
@@ -632,7 +632,7 @@ figure3_data <- figure3_data |>
 ````{=tex}
 \begin{figure}[H]
 \centering
-\caption{Reviewer recommendations by author region}
+\caption{}
 
 ```{r figure3-plot, fig.width=12, fig.height=7, fig.cap=NULL, out.width="100%"}
 fig3 <- ggplot(
