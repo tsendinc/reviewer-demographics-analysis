@@ -46,7 +46,7 @@ library(ordinal)
 library(broom)
 # Visualization
 library(ggplot2)
-theme_set(theme_minimal(base_size = 20))
+theme_set(theme_bw(base_size = 20))
 library(flextable)
 ```
 
@@ -111,7 +111,6 @@ figure2_data <- read_excel(
     "Figure 3 Data.xlsx" # numbering here is Tuba's former one
   )
 )
-
 
 uscan <- which(figure2_data$reviewer_region == "US/Can")
 uscan_invited <- figure2_data$total[uscan] |> make_num()
@@ -186,6 +185,24 @@ figure3_data <- read_excel(
     "Figure 11 Data.xlsx" # numbering here is Tuba's former one
   )
 )
+
+# Preferred (author-recommended reviewers)
+preferred_data <- read_excel(
+ file.path(DATA_DIR,
+    "Figure 16 Data.xlsx" # numbering here is Tuba's former one
+  )
+)
+preferred_data |>
+  filter(decision_type == "Accept") ->
+  preferred_accepts
+pref_accepts <- make_pct(preferred_accepts$decision_rate)
+names(pref_accepts) <- preferred_accepts$author_suggested
+
+preferred_data |>
+  filter(decision_type == "Minor Revision") ->
+  preferred_minors
+pref_minors <- make_pct(preferred_minors$decision_rate)
+names(pref_minors) <- preferred_minors$author_suggested
 
 ```
 
@@ -273,8 +290,7 @@ All analyses were conducted using R v4.6.2 [@R-Core-Team2026-hf].
 
 Across `r total_invited` reviewer invitations in the 2020-2025 time period, `r sum(figure2_data$accepted)` were accepted, an overall rate of `r total_accept_pct`%.
 Of potential reviewers who provided geographic region of origin, invitations were most commonly sent to scientists in the USA or Canada (`r uscan_invited` or `r uscan_inv_pct`% of the total), Europe (`r europe_invited`, `r europe_inv_pct`%), and China (`r china_invited`, `r china_inv_pct`%). This was noticeably different from the journal submissions, which were dominated by authors from `r submissions$region[1]` (`r submissions$share[1]`%), `r submissions$region[2]` (`r submissions$share[2]`%), and `r submissions$region[3]` (`r submissions$share[3]`%); no other region or country exceeded 5%.
-Most reviewers identified as white and were based in Europe or North America.
-Men outnumbered women by roughly two to one (`r men_invited` versus `r women_invited`) among invited reviewers who reported a self-identified gender; there was no gender difference in acceptance rate. (We note, however, that both gender and region are self-reported in this analysis, with high no-report rates.)
+Most reviewers identified as white and were based in Europe or North America. Men outnumbered women by roughly two to one (`r men_invited` versus `r women_invited`) among invited reviewers who reported a self-identified gender; there was no gender difference in acceptance rate. (We note, however, that both gender and region are self-reported in this analysis, with high no-report rates.) 
 
 Like many journals, *JGR:B* has invested significantly in training with respect to unconscious bias and other issues [@Xenopoulos2023-ye], and, while keeping in mind that absence of evidence is not evidence of absence, we are gratified over some negative results. Neither author gender nor region of the lead author was a significant predictor of reviewer recommendation, and in general there was little evidence of systematic decision bias from the geographic or demographic skew of the reviewer pool.
 
@@ -298,15 +314,16 @@ There was a striking same-region effect (**Figure \ref{fig:figure3}**) in which 
 versus other recommendations (`r pretty_p(model4_p["author_suggested_num:same_region_num"])`),
 but it was highly significant (P < 0.001) for all other reviewer recommendations levels. This is consistent with author perceptions in a recent report, in which “country-related bias (62%) was the most commonly perceived bias” [@Dhand2026-fj], and with journal-specific analyses [@Fox2017-gb].
 
-Finally, author-suggested reviewers gave more favorable recommendations. Such “preferred” reviewers recommended minor revisions at a noticeably higher rate (\~43% vs \~33%) and also submitted more acceptance recommendations (\~4.2% vs 3%). Importantly, the causality is not clear here; it could be a ‘friend bias’ effect, or that author-suggested reviewers are more familiar with the field, or be confounded with the same-region effect (i.e., authors are suggesting reviewers from their regions). This is consistent with an extensive literature showing that author-suggested reviewers rate manuscripts more positively than editor-selected reviewers do [@Marsh2007-mm; @Rivara2007-xa; @Fox2017-gb]. For example, author-suggested reviewers rated manuscripts \~20% [@Acuna2022-jx] or 30–42% [@Bornmann2010-cr] in different sections of the mega-journal PLOS ONE. Author-suggested reviewers leverage authors’ knowledge of their field to identify people most suited to assess the quality and importance of the submitted manuscript; however, authors have—at least in theory—an incentive to suggest reviewers who will provide positive reviews, and many journals have moved away from this practice [@Acuna2022-jx]. 
+Finally, author-suggested reviewers gave more favorable recommendations. Such “preferred” reviewers recommended minor revisions at a noticeably higher rate (`r pref_minors["Author Suggested"]`% vs `r pref_minors["Not Author Suggested"]`%) and also submitted more acceptance recommendations (`r pref_accepts["Author Suggested"]`% vs `r pref_accepts["Not Author Suggested"]`%). This effect was statistically significant (**Table \ref{table:table1}**). Importantly, the causality is not clear here; it could be a ‘friend bias’ effect, or that author-suggested reviewers are more familiar with the field, or be subtly confounded with the same-region effect (i.e., authors are suggesting reviewers from their regions, although this interaction was not statistically significant). This is consistent with an extensive literature showing that author-suggested reviewers rate manuscripts more positively than editor-selected reviewers do [@Marsh2007-mm; @Rivara2007-xa; @Fox2017-gb]. For example, having author-suggested reviewers increased acceptance rates by \~20% [@Acuna2022-jx] or 30–42% [@Bornmann2010-cr] in different sections of the mega-journal PLOS ONE. Pre-existing collaboration networks also have positive effect on review recommendations [@Dondio2019-kx] Author-suggested reviewers leverage authors’ knowledge of their field to identify people most suited to assess the quality and importance of the submitted manuscript; however, authors have—at least in theory—an incentive to suggest reviewers who will provide positive reviews, and many journals have moved away from this practice [@Acuna2022-jx]. 
+
 
 # Conclusions
 
 Science is changing
 
 * Importance of working towards fair, efficient, and inclusive scientific journals
-* Rise of China’s science over the last generation — but Chinese scientists not being invited as reviewers, or editors, at rates commensurate with their submissions
-* ‘Old guard’ effect of editors using known (generally western) reviewers
+* Rise of China’s science over the last generation [@Xie2014-dw] — but Chinese scientists not being invited as reviewers, or editors, at rates commensurate with their submissions
+* ‘Old guard’ effect of editors using known (generally western) reviewers [@Dondio2019-kx]
 * We (JGR:B) have started ECEFs to train the next generation of AEs. This may be a good idea for (co-)reviewers, too.
 
 Recommendations for the community
