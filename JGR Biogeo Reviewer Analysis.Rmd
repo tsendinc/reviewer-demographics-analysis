@@ -687,7 +687,7 @@ fig2
 
 ## Figure 3
 
-**Reviewer recommendation rates (Accept, Major Revision, Minor Revision, Reject) by whether the revision and lead author were from the same geographic region, 2020–2025.** Error bars represent 95\% Wilson confidence intervals for the reviewer recommendation rate.
+**Reviewer recommendation (Accept, Major Revision, Minor Revision, Reject) rates by whether the revision and lead author were from the same geographic region, 2020–2025.** Error bars represent 95\% Wilson confidence intervals for the reviewer recommendation rate.
 
 ```{r figure3-data, include=FALSE}
 
@@ -703,7 +703,10 @@ figure3_data <- figure3_data |>
   mutate(
     lower = ci$lower,
     upper = ci$upper,
-    region_match = gsub(" ", "\n", region_match)
+    region_match = gsub(" ", "\n", region_match),
+    decision_type = factor(decision_type, 
+                           levels = c("Accept", "Minor Revision", 
+                                      "Major Revision", "Reject"))
   )
 ```
 
