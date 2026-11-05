@@ -39,6 +39,7 @@ library(readxl)
 library(stringr)
 library(dplyr)
 library(tidyr)
+library(readr)
 # Statistics
 library(binom)
 library(ordinal)
@@ -85,6 +86,25 @@ total_accepted <- make_num(total_accepted_num)
 
 total_accept_pct <- make_pct(total_accepted_num / total_invited_num)
 
+# Submissions data
+
+# General invite/accept statistics
+submissions_data <- read_excel(
+ file.path(DATA_DIR,
+    "Submissions_Map_Data.xlsx"
+  )
+)
+regions <- read_csv(file.path(DATA_DIR, "country-region.csv"))
+submissions_data |> 
+  left_join(regions, by = "country") |> 
+  group_by(region) |> 
+  summarise(Count = sum(Count), 
+            submission_share = sum(submission_share)) |> 
+  arrange(desc(submission_share)) |> 
+  mutate(share = make_pct(submission_share)) ->
+  submissions
+
+
 # Reviewer invitation acceptance rates by reviewer region
 figure2_data <- read_excel(
  file.path(DATA_DIR,
@@ -96,14 +116,24 @@ figure2_data <- read_excel(
 uscan <- which(figure2_data$reviewer_region == "US/Can")
 uscan_invited <- figure2_data$total[uscan] |> make_num()
 uscan_inv_pct <- make_pct(figure2_data$total[uscan] / sum(figure2_data$total))
+uscan_accept_pct <- make_pct(figure2_data$acceptance_rate[uscan])
 
 europe <- which(figure2_data$reviewer_region == "Europe")
 europe_invited <- figure2_data$total[europe] |> make_num()
 europe_inv_pct <- make_pct(figure2_data$total[europe] / sum(figure2_data$total))
+europe_accept_pct <- make_pct(figure2_data$acceptance_rate[europe])
 
 china <- which(figure2_data$reviewer_region == "China")
 china_invited <- figure2_data$total[china] |> make_num()
 china_inv_pct <- make_pct(figure2_data$total[china] / sum(figure2_data$total))
+china_accept_pct <- make_pct(figure2_data$acceptance_rate[china])
+
+africa <- which(figure2_data$reviewer_region == "Africa")
+africa_accept_pct <- make_pct(figure2_data$acceptance_rate[africa])
+ros <- which(figure2_data$reviewer_region == "Rest of Asia")
+ros_accept_pct <- make_pct(figure2_data$acceptance_rate[ros])
+roa <- which(figure2_data$reviewer_region == "Mex/C/S America")
+roa_accept_pct <- make_pct(figure2_data$acceptance_rate[roa])
 
 # Gender
 figure8_data <- read_excel(
@@ -218,7 +248,7 @@ mod1234_aic <- AIC(model1, model2, model3, model4)
 
 # Abstract
 
-Peer review, in which reviewers assess and critique manuscripts being considered for publication, is a core part of modern-day science. There are however continued concerns over potential equity, implicit bias, and conflicts of interest in the peer-review process. Databases assembled by journals and publishers allow us to test for and quantify the presence of such distorting factors. We examined reviewer invitation patterns and acceptance behavior for *Journal of Geophysical Research: Biogeosciences* between 2020 and 2025, based on `r total_invited` reviewer invitations, accepted review requests, and the subsequent recommendations and editorial decisions. Most invited reviewers were from the US and Canada (`r uscan_inv_pct`%), Europe (`r europe_inv_pct`%), and China (`r china_inv_pct`%), a sharp contrast to the journal submissions, which were dominated by authors from XX (X%). Most reviewers identified as white, and male reviewers outnumbered female reviewers by roughly two to one. We found little evidence of systematic bias in acceptance decisions driven by reviewer demography. However, author-suggested reviewers gave significantly more positive recommendations, as did reviewers from the same geographic region as the lead author. While there are encouraging aspects to these data, the *JGR: Biogeosciences*' reviewer community remains substantially less geographically diverse than the authorship community it serves. We encourage editors of all journals to be cautious in using author-suggested reviewers and consider geographic diversity as a criterion when conducting the peer-review process.
+Peer review, in which reviewers assess and critique manuscripts being considered for publication, is a core part of modern-day science. There are however continued concerns over potential equity, implicit bias, and conflicts of interest in the peer-review process. Databases assembled by journals and publishers allow us to test for and quantify the presence of such distorting factors. We examined reviewer invitation patterns and acceptance behavior for *Journal of Geophysical Research: Biogeosciences* between 2020 and 2025, based on `r total_invited` reviewer invitations, accepted review requests, and the subsequent recommendations and editorial decisions. Most invited reviewers were from the US and Canada (`r uscan_inv_pct`%), Europe (`r europe_inv_pct`%), and China (`r china_inv_pct`%), a sharp contrast to the journal submissions, which were dominated by authors from `r submissions$region[1]` (`r submissions$share[1]`%), `r submissions$region[2]` (`r submissions$share[2]`%), and `r submissions$region[3]` (`r submissions$share[3]`%). Most reviewers identified as white, and male reviewers outnumbered female reviewers by roughly two to one. We found little evidence of systematic bias in acceptance decisions driven by reviewer demography. However, author-suggested reviewers gave significantly more positive recommendations, as did reviewers from the same geographic region as the lead author. While there are encouraging aspects to these data, the *JGR: Biogeosciences*' reviewer community remains substantially less geographically diverse than the authorship community it serves. We encourage editors of all journals to be cautious in using author-suggested reviewers and consider geographic diversity as a criterion when conducting the peer-review process.
 
 # Introduction
 
@@ -242,15 +272,15 @@ All analyses were conducted using R v4.6.2 [@R-Core-Team2026-hf].
 # Results and Discussion
 
 Across `r total_invited` reviewer invitations in the 2020-2025 time period, `r sum(figure2_data$accepted)` were accepted, an overall rate of `r total_accept_pct`%.
-Of potential reviewers who provided geographic region of origin, invitations were most commonly sent to scientists in the USA or Canada (`r uscan_invited` or `r uscan_inv_pct`% of the total), Europe (`r europe_invited`, `r europe_inv_pct`%), and China (`r china_invited`, `r china_inv_pct`%).
+Of potential reviewers who provided geographic region of origin, invitations were most commonly sent to scientists in the USA or Canada (`r uscan_invited` or `r uscan_inv_pct`% of the total), Europe (`r europe_invited`, `r europe_inv_pct`%), and China (`r china_invited`, `r china_inv_pct`%). This was noticeably different from the journal submissions, which were dominated by authors from `r submissions$region[1]` (`r submissions$share[1]`%), `r submissions$region[2]` (`r submissions$share[2]`%), and `r submissions$region[3]` (`r submissions$share[3]`%); no other region or country exceeded 5%.
 Most reviewers identified as white and were based in Europe or North America.
 Men outnumbered women by roughly two to one (`r men_invited` versus `r women_invited`) among invited reviewers who reported a self-identified gender; there was no gender difference in acceptance rate. (We note, however, that both gender and region are self-reported in this analysis, with high no-report rates.)
 
-Like many journals, *JGR:B* has invested significantly in training with respect to unconscious bias and other issues [@Xenopoulos2023-ye], and, while keeping in mind that absence of evidence is not evidence of absence, we are gratified over some negative results. Neither author gender nor region of the lead author was a significant predictor of reviewer recommendation, and in general there was little evidence of systematic decision bias from the geographic skew of the reviewer pool skew.
+Like many journals, *JGR:B* has invested significantly in training with respect to unconscious bias and other issues [@Xenopoulos2023-ye], and, while keeping in mind that absence of evidence is not evidence of absence, we are gratified over some negative results. Neither author gender nor region of the lead author was a significant predictor of reviewer recommendation, and in general there was little evidence of systematic decision bias from the geographic or demographic skew of the reviewer pool.
 
-However, there was a sustained mismatch between the geography of submissions and that of reviewers. We computed a “reviewer representation ratio,” reviewer invitations divided by submissions, excluding desk rejections, for each geographic country (**Figure \ref{fig:figure1}**). The US (`r usa_ratio`), Canada (`r canada_ratio`), and much of Western Europe generally had reviewer representation ratios >= 1, i.e. these countries received a larger share of reviewer invitations than would be expected based on their share of submissions. Conversely, China (`r china_ratio`), India (`r india_ratio`), Mexico, Russia, and several Eastern European countries received a smaller share of reviewer invitations relative to their submissions (i.e., a ratio < 1). 
+We computed a “reviewer representation ratio,” reviewer invitations divided by submissions, excluding desk rejections, for each geographic country (**Figure \ref{fig:figure1}**). The US (`r usa_ratio`), Canada (`r canada_ratio`), and much of Western Europe generally had reviewer representation ratios >= 1, i.e. these countries received a larger share of reviewer invitations than would be expected based on their share of submissions. Conversely, China (`r china_ratio`), India (`r india_ratio`), Mexico, Russia, and several Eastern European countries received a smaller share of reviewer invitations relative to their submissions (i.e., a ratio < 1). 
 
-This was true even though Chinese reviewers are more likely to accept (**Figure \ref{fig:figure2}**). Overall, Chinese researchers had the highest acceptance rate (48%), followed by those from Africa (35%) and other countries in Asia (34%). The US/Canada (31%) and Mexico/Central/South America (30%) regions fell into a middle range. Overall, there was a clear inverse pattern between volume and responsiveness: high-volume regions such as US/Canada and Europe exhibited lower acceptance rates, while lower volume regions such as China and Africa had higher rates. The small sample sizes of some regions (especially Africa and Latin America) mean those higher rates should be interpreted cautiously, however.
+This was true even though Chinese reviewers are more likely to accept invitations to review (**Figure \ref{fig:figure2}**). Overall, Chinese researchers had the highest acceptance rate (`r china_accept_pct`%), followed by those from Africa (`r africa_accept_pct`%) and other countries in Asia (`r ros_accept_pct`%). The US/Canada (`r uscan_accept_pct`%) and Mexico/Central/South America (`r roa_accept_pct`%) regions fell into a middle range. Overall, there was a clear inverse pattern between volume and responsiveness: high-volume regions such as US/Canada and Europe exhibited lower acceptance rates, while lower volume regions such as China and Africa had higher rates. The small sample sizes of some regions (especially Africa and Latin America) mean those higher rates should be interpreted cautiously, however.
 
 ```{r model4-summary, include=FALSE}
 model4_smry <- broom::tidy(model4)
