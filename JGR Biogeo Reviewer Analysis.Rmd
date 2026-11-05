@@ -278,7 +278,9 @@ The *JGR:B* editorial team, and the American Geophysical Union (AGU) more broadl
 
 Manuscripts submitted to *JGR:B* are first screened by the Editor in Chief, who assesses fit (relevance to the journal's focus) and looks for conflicts of interest and/or warning flags. Concurrently, AGU support staff check data availability and technical requirements. Manuscripts are then assigned to one of four Editors; after reading the submission, they either make an immediate decision or, more commonly, assign it to an Associate Editor (AE) to handle the peer-review process. AEs can decline to send a manuscript out for review, but generally invite potential reviewers, drawing from author suggestions, their domain knowledge, and/or subject searches. 
 
-We examined reviewer invitation patterns and acceptance behavior for *JGR:B* between 2020 and 2025, based on data downloaded from the AGU journal database GEMS on February 27, 2026. The unit of analysis was the reviewer-manuscript pair: each observation reflects a single invitation to a potential reviewer for a specific manuscript. We summarized geographic, racial and gender distribution across submissions, looking at the effect of reviewer-author region match and author-suggested reviewers. An important metric that we computed and examined was the “reviewer representation ratio,” reviewer invitations and acceptances normalized by country submissions (excluding desk rejections). For example, if country A had twice as many reviewer invitations as country B, but it also had four times as many submissions to the journal, its researchers were in fact being under-invited as reviewers during this time period. This was only computed for countries with \>X submissions. TODO TUBA?
+We examined reviewer invitation patterns and acceptance behavior for *JGR:B* between 2020 and 2025, based on data downloaded from the AGU journal database GEMS on February 27, 2026. The unit of analysis was the reviewer-manuscript pair: each observation reflects a single invitation to a potential reviewer for a specific manuscript. We summarized geographic, racial and gender distribution across submissions, looking at the effect of reviewer-author region match and author-suggested reviewers. Uncertainties were calculated as Wilson confidence intervals [@Newcombe1998-vr].
+
+An important metric that we computed and examined was the “reviewer representation ratio,” reviewer invitations and acceptances normalized by country submissions (excluding desk rejections). For example, if country A had twice as many reviewer invitations as country B, but it also had four times as many submissions to the journal, its researchers were in fact being under-invited as reviewers during this time period. This was only computed for countries with \>X submissions.
 
 Our initial examination of this data suggested a strong same-region effect, in which reviewers from the same geographic region as the lead author tended to give more positive recommendation. To assess the robustness of this putative effect, we used a partial proportional-odds logistic regression. This nonparametric approach is appropriate for models in which the dependent variable is categorical and ranked [@McCullagh1980-wn]. 
 Reviewer recommendations were ranked from least to most favorable (reject < major revision < minor revision < accept) and then the *ordinal* package version `r packageVersion("ordinal")` [@Christensen2026-uy] was used to fit four model specifications: (1) outcome as a function of author-suggested reviewers only; (2) same-region reviewers only; (3) an additive both with both effects; and (4) an interactive model with both effects.
@@ -289,7 +291,7 @@ All analyses were conducted using R v4.6.2 [@R-Core-Team2026-hf].
 
 Across `r total_invited` reviewer invitations in the 2020-2025 time period, `r sum(figure2_data$accepted)` were accepted, an overall rate of `r total_accept_pct`%.
 Of potential reviewers who provided geographic region of origin, invitations were most commonly sent to scientists in the USA or Canada (`r uscan_invited` or `r uscan_inv_pct`% of the total), Europe (`r europe_invited`, `r europe_inv_pct`%), and China (`r china_invited`, `r china_inv_pct`%). This was noticeably different from the journal submissions, which were dominated by authors from `r submissions$region[1]` (`r submissions$share[1]`%), `r submissions$region[2]` (`r submissions$share[2]`%), and `r submissions$region[3]` (`r submissions$share[3]`%); no other region or country exceeded 5%.
-Most reviewers identified as white and were based in Europe or North America. Men outnumbered women by roughly two to one (`r men_invited` versus `r women_invited`) among invited reviewers who reported a self-identified gender; there was no gender difference in acceptance rate. (We note, however, that both gender and region are self-reported in this analysis, with high no-report rates.) 
+Most reviewers identified as white and were based in Europe or North America. Men outnumbered women by roughly two to one (`r men_invited` versus `r women_invited`) among invited reviewers who reported a self-identified gender; there was no gender difference in invitation acceptance rates. (We note, however, that both gender and region are self-reported in the GEMS database, with high no-report rates.) 
 
 Like many journals, *JGR:B* has invested significantly in training with respect to unconscious bias and other issues [@Xenopoulos2023-ye], and, while keeping in mind that absence of evidence is not evidence of absence, we are gratified over some negative results. Neither author gender nor region of the lead author was a significant predictor of reviewer recommendation, and in general there was little evidence of systematic decision bias from the geographic or demographic skew of the reviewer pool.
 
@@ -311,10 +313,9 @@ pretty_p <- function(p)
 
 There was a striking same-region effect (**Figure \ref{fig:figure3}**) in which reviewers from the same region as the authors gave more favorable assessments. In a proportional-odds logistic regression model (**Table \ref{table:table1}**), the same-region effect was not significant for *Accept*
 versus other recommendations (`r pretty_p(model4_p["author_suggested_num:same_region_num"])`),
-but it was highly significant (P < 0.001) for all other reviewer recommendations levels. This is consistent with author perceptions in a recent report, in which “country-related bias (62%) was the most commonly perceived bias” [@Dhand2026-fj], and with journal-specific analyses [@Fox2017-gb].
+but it was highly significant (P < 0.001) for all other reviewer recommendations levels. This is consistent with author perceptions in a recent report, in which “country-related bias (62%) was the most commonly perceived bias” [@Dhand2026-fj], and with previous journal-specific analyses [@Fox2017-gb].
 
-Finally, author-suggested reviewers gave more favorable recommendations. Such “preferred” reviewers recommended minor revisions at a noticeably higher rate (`r pref_minors["Author Suggested"]`% vs `r pref_minors["Not Author Suggested"]`%) and also submitted more acceptance recommendations (`r pref_accepts["Author Suggested"]`% vs `r pref_accepts["Not Author Suggested"]`%). This effect was statistically significant (**Table \ref{table:table1}**). Importantly, the causality is not clear here; it could be a ‘friend bias’ effect, or that author-suggested reviewers are more familiar with the field, or be subtly confounded with the same-region effect (i.e., authors are suggesting reviewers from their regions, although this interaction was not statistically significant). This is consistent with an extensive literature showing that author-suggested reviewers rate manuscripts more positively than editor-selected reviewers do [@Marsh2007-mm; @Rivara2007-xa; @Fox2017-gb]. For example, having author-suggested reviewers increased acceptance rates by \~20% [@Acuna2022-jx] or 30–42% [@Bornmann2010-cr] in different sections of the mega-journal PLOS ONE. Pre-existing collaboration networks also have positive effect on review recommendations [@Dondio2019-kx] Author-suggested reviewers leverage authors’ knowledge of their field to identify people most suited to assess the quality and importance of the submitted manuscript; however, authors have—at least in theory—an incentive to suggest reviewers who will provide positive reviews, and many journals have moved away from this practice [@Acuna2022-jx]. 
-
+Finally, author-suggested reviewers gave more favorable recommendations. Such “preferred” reviewers recommended minor revisions at a noticeably higher rate (`r pref_minors["Author Suggested"]`% vs `r pref_minors["Not Author Suggested"]`%) and also submitted more acceptance recommendations (`r pref_accepts["Author Suggested"]`% vs `r pref_accepts["Not Author Suggested"]`%). This effect was statistically significant (**Table \ref{table:table1}**). Importantly, the causality is not clear here; it could be a ‘friend bias’ effect, or that author-suggested reviewers are more familiar with the field, or be subtly confounded with the same-region effect (i.e., authors are suggesting reviewers from their regions, although this interaction was not statistically significant). This is consistent with an extensive literature showing that author-suggested reviewers rate manuscripts more positively than editor-selected reviewers do [@Marsh2007-mm; @Rivara2007-xa; @Fox2017-gb]. For example, having author-suggested reviewers increased acceptance rates by \~20% [@Acuna2022-jx] or 30–42% [@Bornmann2010-cr] in different sections of the mega-journal PLOS ONE. Pre-existing collaboration networks also have positive effect on review recommendations [@Dondio2019-kx] Author-suggested reviewers leverage authors’ knowledge of their field to identify people most suited to assess the quality and importance of the submitted manuscript; however, authors have an incentive to suggest reviewers who will provide positive reviews, and many journals have moved away from this practice [@Acuna2022-jx]. 
 
 # Conclusions
 
@@ -323,7 +324,7 @@ Science is changing
 * Importance of working towards fair, efficient, and inclusive scientific journals
 * Rise of China’s science over the last generation [@Xie2014-dw] — but Chinese scientists not being invited as reviewers, or editors, at rates commensurate with their submissions
 * ‘Old guard’ effect of editors using known (generally western) reviewers [@Dondio2019-kx]
-* We (JGR:B) have started ECEFs to train the next generation of AEs. This may be a good idea for (co-)reviewers, too.
+* We (JGR:B) have started ECEFs to train the next generation of AEs [@Murphy2026-ht]
 
 Recommendations for the community
 
@@ -332,14 +333,34 @@ Recommendations for the community
 * Given the overall higher willingness of Chinese reviewers to accept invitations, we encourage AEs and Editors to explore their potential as reviewers.
 * We also encourage AEs to add and mix reviewers not suggested by the authors and from different regions to ensure openness and fairness.
 
+# Conflict of Interest
 
-# Data availability
+The authors declare there are no conflicts of interest for this manuscript.
 
-All data and code needed to reproduce our results are available at https://github.com/tsendinc/reviewer-demographics-analysis and permanently archived at *TODO-AFTER-ACCEPT*.
+# Data Availability Statement
+
+All data and code needed to reproduce our results are available at
+https://github.com/tsendinc/reviewer-demographics-analysis and permanently
+archived at *TODO-AFTER-ACCEPT*.
+
+# Author Contributions:
+
+**Conceptualization:** Marguerite A. Xenopoulos
+**Data curation:** Tuba Sendinc Callovini
+**Investigation:** Tuba Sendinc Callovini, Ben Bond‐Lamberty
+**Software:** Tuba Sendinc Callovini, Ben Bond‐Lamberty
+**Visualization:** Tuba Sendinc Callovini, Ben Bond‐Lamberty
+**Writing – original draft:**  Ben Bond‐Lamberty
+**Writing – review & editing:**
+Ben Bond-Lamberty, Tuba Sendinc Callovini, Gil Bohrer, Xiaojuan Feng, Marguerite A. Xenopoulos
 
 # Acknowledgments
 
-Acknowledgments
+B.B.-L. was supported by Coastal Observations, Mechanisms, and Predictions
+Across Systems and Scales (COMPASS), a multi‐institutional project supported
+by the U.S. Department of Energy (DOE), Office of Science, Biological and
+Environmental Research as part of the Environmental System Science Program
+(https://compass.pnnl.gov/).
 
 # References
 
@@ -355,6 +376,7 @@ Standard errors are reported in parentheses and odds ratios in brackets.
 Model 1 is a proportional-odds ordinal logistic regression.
 In Models 2–4, the proportional-odds assumption is relaxed for *Same Region*, allowing its effect to vary across recommendation thresholds.
 *Same Region* coefficients are sign-reversed so that positive values and odds ratios above 1 indicate a greater likelihood of a more favorable recommendation.
+Number of observations in each model (N) and Akaike Information Criterion (AIC) are given at the bottom of the table.
 
 ```{=tex}
 \begin{table}[H]
