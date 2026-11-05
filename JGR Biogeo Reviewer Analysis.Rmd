@@ -310,9 +310,10 @@ Model 1 is a proportional-odds ordinal logistic regression.
 In Models 2–4, the proportional-odds assumption is relaxed for *Same Region*, allowing its effect to vary across recommendation thresholds.
 *Same Region* coefficients are sign-reversed so that positive values and odds ratios above 1 indicate a greater likelihood of a more favorable recommendation.
 
-````{=tex}
+```{=tex}
 \begin{table}[H]
 \caption{}
+```
 
 ```{r make-table1}
 terms_to_keep <- c(
@@ -450,12 +451,13 @@ flextable(regression_table) |>
   add_footer_lines(
     values = "*** p < .001; ** p < .01; * p < .05"
   )
-  
 ```
+
+```{=tex}
 \label{table:table1}
 
 \end{table}
-````
+```
 
 \newpage
 
