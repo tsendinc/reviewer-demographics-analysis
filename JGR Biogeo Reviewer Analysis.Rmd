@@ -370,7 +370,7 @@ All data and code needed to reproduce our results are available at
 https://github.com/tsendinc/reviewer-demographics-analysis and permanently
 archived at *TODO-IF-ACCEPTED*.
 
-# Author Contributions:
+# Author Contributions
 
 **Conceptualization:** Marguerite A. Xenopoulos
 **Data curation:** Tuba Sendinc Callovini
