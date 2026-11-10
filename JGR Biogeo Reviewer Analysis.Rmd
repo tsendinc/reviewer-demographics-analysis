@@ -3,16 +3,16 @@ title: 'Exploring how demography, geography, and author recommendations affect t
 author: ''
 date: ''
 output:
-  word_document:
-    toc: false
-  html_document:
-    toc: false
-    df_print: paged
   pdf_document:
     latex_engine: xelatex
     toc: false
     number_sections: false
     fig_caption: true
+  html_document:
+    toc: false
+    df_print: paged
+  word_document:
+    toc: false
 bibliography: references.bib
 fontsize: 11pt
 geometry: margin=1in
@@ -293,7 +293,7 @@ The *JGR: Biogeosciences* editorial team, and the American Geophysical Union (AG
 
 *Data and sample.* We analyzed reviewer invitations for manuscripts submitted to *JGR: Biogeosciences* between 1 January 2020 and 31 Decemember 2025, based on data extracted from AGU's article submission and peer reviewer system on 27 February 2026. The unit of analysis was the reviewer-manuscript pair: each observation reflects a single invitation to a potential reviewer for a specific manuscript for a total of `r total_invited` invitations for 3,885 manuscripts and 10,264 unique reviewers. Gender and race/ethnicity were self-reported through optional fields in AGU member profiles, while reviewer and author regions were obtained from the manuscript submission and peer review system. Author region was based on the corresponding author's affiliation. To incorporate demographic information, we linked reviewer records to AGU member profiles using primary email addresses and unique people IDs. Because some records contained only one of these identifiers, matching was performed separately using each. Incomplete reviews, in which a review and accompanying recomendation were not returned, were not used in any analysis. 
 
-*Analysis.* To assess geographic representation among reviewers, we calculated a "reviewer representation ratio" for each country by dividing its share of all reviewer invitations by its share of all manuscript submissions (excluding desk rejections, as these never generate reviewer demand). This allowed us to assess whether countries' representation among reviewers was proportional to their contribution to the journal's submissions. A ratio of 1 indicates that a country's share of reviewer invitations is proportional to its share of submissions, values below 1 indicate under-representation, and values above 1 indicate over-representation. For example, a country accounting for 5% of submissions but 10% of reviewer invitations would have a representation ratio of 2. Ratios were calculated only for countries with at least four submissions, corresponding to the 25^th^ percentile of the country-level submission distribution.  Uncertainties were calculated as Wilson confidence intervals [@Newcombe1998-vr].
+*Analysis.* To assess geographic representation among reviewers, we calculated a "reviewer representation ratio" for each country by dividing its share of all reviewer invitations by its share of all manuscript submissions (excluding desk rejections, as these never generate reviewer demand). This allowed us to assess whether countries' representation among reviewers was proportional to their contribution to the journal's submissions. A ratio of 1 indicates that a country's share of reviewer invitations is proportional to its share of submissions, values below 1 indicate under-representation, and values above 1 indicate over-representation. For example, a country accounting for 5% of submissions but 10% of reviewer invitations would have a representation ratio of 2. Ratios were calculated only for countries with at least four submissions, corresponding to the 25^th^ percentile of the country-level submission distribution, and then summarized into broader geographic groupings: US and Canada; Europe; China; other countries in Asia; Australia and New Zealand; Mexico, Central and South America; and Africa. Uncertainties were calculated as Wilson confidence intervals [@Newcombe1998-vr].
 
 Our initial examination of first-round reviewer recommendations suggested differences based on both reviewer selection and a same-region effect between reviewers and the corresponding author. To assess whether these associations were confounded with one another, we used a partial proportional-odds logistic regression. This approach is appropriate for models in which the dependent variable is categorical and ranked and one or more of the independent variables violate the proportional odds assumption [@McCullagh1980-wn]. Here, the same-region variable violated the proportional odds assumption. The regression model we used allowed this effect to vary across recommendation thresholds while holding the effect of author-suggested status constant across thresholds. Our dependent variable, first-round reviewer recommendation, was ranked from least to most favorable (reject < major revision < minor revision < accept).
 
