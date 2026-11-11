@@ -276,6 +276,12 @@ mod34_anova <- anova(model3, model4)
 mod1234_aic <- AIC(model1, model2, model3, model4)
 ```
 
+# Key Points
+
+* We analyzed reviewer invitation patterns and recommendation behavior for `r total_invited` *JGR-Biogeosciences* review requests 2020-2025
+* Author-suggested reviewers gave more positive recommendations, as did reviewers from the same geographic region as the corresponding author
+* We encourage editors to be cautious in using author-suggested reviewers and consider geographic diversity as a criterion
+
 # Abstract
 
 Peer review, in which reviewers assess and critique manuscripts being considered for publication, is a core part of modern-day science. There are however continued concerns over potential equity, implicit bias, and conflicts of interest in the peer-review process. We examined reviewer invitation patterns and acceptance behavior for *Journal of Geophysical Research: Biogeosciences* between 2020 and 2025, based on `r total_invited` reviewer invitations, accepted review requests, and subsequent recommendations. Most invited reviewers were from the US and Canada (`r uscan_inv_pct`%), Europe (`r europe_inv_pct`%), and China (`r china_inv_pct`%), a different distribution from journal submissions, which were dominated by authors from `r submissions$region[1]` (`r submissions$share[1]`%), `r submissions$region[2]` (`r submissions$share[2]`%), and `r submissions$region[3]` (`r submissions$share[3]`%). Most reviewers identified as white, and male reviewers outnumbered female reviewers by roughly two to one. We found little evidence of systematic bias in acceptance decisions driven by reviewer demography. However, author-suggested reviewers gave significantly more positive recommendations, as did reviewers from the same geographic region as the corresponding author. While there are encouraging aspects to these data, the *JGR: Biogeosciences*' reviewer community remains substantially less geographically diverse than the author community it serves. We encourage editors of all journals to be cautious in using author-suggested reviewers and consider geographic diversity as a criterion when selecting reviewers during the peer-review process.
