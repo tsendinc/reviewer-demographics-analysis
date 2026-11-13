@@ -1,12 +1,13 @@
-# Reviewer Demographics Analysis
-This repository contains the data and R scripts used for the reviewer demographics analysis for JGR: Biogeosciences.
+# reviewer-demographics-analysis
 
-## R scripts
-**Reviewer Representation Map Creation.R**-creates reviewer representation maps in the main report and supplementary information
+This repository contains the data and R scripts used for the reviewer demographics analysis for *JGR: Biogeosciences*.
 
-**Creation of Manuscript Figures.R** -creates figures for the main manuscript
+An accompanying manuscript is currently under review by the journal.
 
-**Creation of Supporting Information Figures.R** -creates figures for the supporting information
+## Reproducing the manuscript and its results
 
-## Datasets 
-Contains the aggregated data used in the analyses.
+The `JGR-Biogeo-Reviewer-Analysis.Rmd` file can be knitted to produce the
+submitted PDF.
+
+The `Datasets/` folder contains the main data used for statistics, Table 1, and Figures 1-3.
+Note that these are data are anonymized extracts from AGU's GEMS database.
