@@ -370,7 +370,7 @@ The authors did not take part in the editorial handling of this manuscript, incl
 
 # Data Availability Statement
 
-All code and anonymized datacode needed to reproduce our results are available at
+All code and anonymized data needed to reproduce our results are available at
 https://github.com/tsendinc/reviewer-demographics-analysis and permanently
 archived at *TODO-IF-ACCEPTED*.
 
