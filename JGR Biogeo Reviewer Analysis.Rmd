@@ -65,7 +65,7 @@ Marguerite A. Xenopoulos\textsuperscript{5}
 
 \textsuperscript{4} Institute of Botany, Chinese Academy of Sciences, Beijing, China
 
-\textsuperscript{5} Department of Biology, Trent University, Peterborough, Ontario, Canada
+\textsuperscript{5} Department of Biology, Trent University, Peterborough, ON, Canada
 
 ```{r text-stats}
 # Create strings with the formatted results so that we can use them inline below
@@ -279,23 +279,23 @@ model_n <- make_num(nrow(agreedreviewersregression_data))
 
 # Abstract
 
-Peer review, in which reviewers assess and critique manuscripts being considered for publication, is a core part of modern-day science. There are however continued concerns over potential equity, implicit bias, and conflicts of interest in the peer-review process. We examined reviewer invitation, acceptance, and subsequent recommendation patterns, based on `r total_invited` invitations and 4,700 first round recommendations for *Journal of Geophysical Research: Biogeosciences* between 2020 and 2025. Most invited reviewers were from the US and Canada (`r uscan_inv_pct`%), Europe (`r europe_inv_pct`%), and China (`r china_inv_pct`%), a different distribution from journal submissions, which were dominated by authors from `r submissions$region[1]` (`r submissions$share[1]`%), `r submissions$region[2]` (`r submissions$share[2]`%), and `r submissions$region[3]` (`r submissions$share[3]`%). Most reviewers identified as white, and male reviewers outnumbered female reviewers by roughly two to one. We found little evidence of systematic bias in review acceptance or recommendations being driven by reviewer demography. However, author-suggested reviewers gave significantly more positive recommendations, as did reviewers from the same geographic region as the corresponding author. While there are encouraging aspects to these data, the *JGR: Biogeosciences*' reviewer community remains substantially less geographically diverse than the author community it serves. We encourage editors of all journals to be cautious in using author-suggested reviewers and consider geographic diversity as a criterion when selecting reviewers during the peer-review process.
+Peer review, in which reviewers assess and critique manuscripts being considered for publication, is a core part of modern-day science. There are however continued concerns over potential equity, implicit bias, and conflicts of interest in the peer-review process. We examined reviewer invitation, acceptance, and subsequent recommendation patterns, based on `r total_invited` invitations and 4,700 first round recommendations for *Journal of Geophysical Research: Biogeosciences* between 2020 and 2025. Most invited reviewers were from the US and Canada (`r uscan_inv_pct`%), Europe (`r europe_inv_pct`%), and China (`r china_inv_pct`%), a different distribution from journal submissions, which were dominated by authors from `r submissions$region[1]` (`r submissions$share[1]`%), `r submissions$region[2]` (`r submissions$share[2]`%), and `r submissions$region[3]` (`r submissions$share[3]`%). Most reviewers identified as white, and male reviewers outnumbered female reviewers by roughly two to one. We found little evidence of systematic bias in review acceptance or recommendations being driven by reviewer demography. However, author-suggested reviewers gave significantly more positive recommendations, as did reviewers from the same geographic region as the corresponding author. While there are encouraging aspects to these data, the *JGR: Biogeosciences*' reviewer community remains substantially less geographically diverse than the author community it serves. We encourage editors of all journals to be cautious in using author-suggested reviewers and consider geographic diversity as a criterion when selecting reviewers.
 
 # Plain Language Summary
 
-A fundamental part of science is peer review, in which studies being considered for publication are assessed and critiqued by reviewers, scientists not affiliated with the study. 
+A fundamental part of science is peer review, in which studies being considered for publication are assessed by reviewers, typically scientists not affiliated with the study. 
 Many concerns have been raised by the fairness and efficiency of this process, however.
 We analyzed `r total_invited` review requests and 4,700 first-round reviewer recommendations between 2020 and 2025 for *Journal of Geophysical Research: Biogeosciences* to examine reviewer invitation patterns and their subsequent recommendations regarding manuscripts.
 Most invited reviewers were from the US, Canada, and Europe; in contrast, journal submissions had far more authors from China.
 We found little evidence of systematic bias in review acceptance or recommendations being driven by reviewer demography. 
 However, author-suggested reviewers gave more positive recommendations, as did reviewers from the same geographic region as the corresponding author. 
-We encourage editors to be cautious in using author-suggested reviewers and consider geographic diversity as a criterion when selecting reviewers during the peer-review process.
+We encourage editors to be cautious in using author-suggested reviewers and consider geographic diversity as a criterion when selecting reviewers.
 
 # Introduction
 
 Peer review, in which a manuscript describing scientific findings is assessed and critiqued by reviewers with relevant expertise, has been a central part of science over the last sixty years, although the roots of the process are much older [@Benos2007-ws; @Wills2024-if]. Peer review aims to ensure that published papers are scientifically strong, with robust and novel findings that have impact across science and society [@Alberts2008-su; @Jiang2026-ol], and depends on editors and expert reviewers to provide unbiased, consistent, and timely critiques and feedback.
 
-There are however problems with the peer review system [@AGU_Editorial_Network2024-xg]. These include the high variability among reviewer assessments [@Marsh2007-mm]; implicit bias, in which unconscious stereotypes based on race, gender, country of origin, and other factors distort the assessment of manuscript quality and novelty [@Parker2018-kh]; self-serving reviewer behavior [@Campanario2007-jt]; country-level equity and structural imbalances [e.g., @Kim2022-lq]; the inefficiency of the process; biases favoring well-known researchers [@Aczel2025-pv]; and its difficulty in detecting mistakes and fraud [@Crocker2011-oi]. These are subset of broader concerns around improving the strength, fairness, and equity of access in different fields of research [@Lee2013-fw] that have been addressed by previous *Journal of Geophysical Research: Biogeosciences* editorials [@Murphy2026-ht; @Xenopoulos2022-hm; @Xenopoulos2023-ye]. However, it has been difficult to quantify the extent and impact of these potential biases and problems in the peer-review process.
+There are however problems with the peer review system [@AGU_Editorial_Network2024-xg]. These include the high variability among reviewer assessments [@Marsh2007-mm]; implicit bias, in which unconscious stereotypes based on race, gender, country of origin, and other factors distort the assessment of manuscript quality and novelty [@Parker2018-kh]; self-serving reviewer behavior [@Campanario2007-jt]; country-level equity and structural imbalances [e.g., @Kim2022-lq]; the inefficiency of the process; biases favoring well-known researchers [@Aczel2025-pv]; and its difficulty in detecting mistakes and fraud [@Crocker2011-oi]. These are subset of broader concerns around improving the strength, fairness, and equity of access in different fields of research [@Lee2013-fw] that have been addressed by previous *Journal of Geophysical Research: Biogeosciences* editorials [@Murphy2026-ht; @Xenopoulos2022-hm; @Xenopoulos2023-ye].
 
 In our 2023 update [@Xenopoulos2023-ye], we committed to systematically evaluating whether editorial decisions were influenced by the demographics of peer reviewers and editors. As part of that effort, we presented data demonstrating that editorial decisions did not differ by editor gender, providing an initial evidence-based assessment of potential sources of bias within our peer-review process. On the other hand, Barnes et al. [-@Barnes2024-sk] highlighted substantial demographic disparities in biogeosciences publishing. These findings underscore the need for additional data to better understand demographic patterns in peer-review practices, reviewer behavior, and manuscript recommendations, and to determine where potential biases may influence the evaluation and publication of scientific research.
 
@@ -303,7 +303,7 @@ The *JGR: Biogeosciences* editorial team, and the American Geophysical Union (AG
 
 # Methods
 
-*Journal protocols.* Following quality control by editorial staff, manuscripts submitted to *JGR: Biogeosciences* are screened by the Editor in Chief, who assesses fit, i.e. relevance to the journal's focus, and looks for conflicts of interest and/or warning flags. Manuscripts are then assigned to one of four Editors, who either immediately reject the submission (desk rejection) or, more commonly, pass it to an Associate Editor (AE) who selects reviewers using a combination of author suggestions, personal knowledge, and subject searches. The journal currently uses single-blind, not double-blind, review: reviewers see authors' names and affiliations on the manuscripts. 
+*Journal protocols.* Following quality control by editorial staff, manuscripts submitted to *JGR: Biogeosciences* are screened by the Editor in Chief, who assesses fit, i.e. relevance to the journal's focus, and looks for conflicts of interest and/or warning flags. Manuscripts are then assigned to one of four Editors, who either immediately reject the submission (desk rejection) or, more commonly, pass it to an Associate Editor (AE) who selects reviewers using a combination of author suggestions, personal knowledge, and subject searches. The journal currently uses single-blind, not double-blind, review: reviewers see authors' names and institutional affiliations on the manuscripts. 
 
 *Data and sample.* We analyzed reviewer invitations for manuscripts submitted to *JGR: Biogeosciences* between 1 January 2020 and 31 Decemember 2025, based on data extracted from AGU's article submission and peer reviewer system on 27 February 2026. Two separate datasets were used. The invited reviewers dataset contained `r total_invited` invitations for 3,885 manuscripts and 10,264 unique reviewers. The unit of analysis was the individual reviewer invitation. The agreed reviewers dataset contained reviewer recommendations across multiple revision rounds, with each observation representing a reviewer-manuscript-revision-round record. After excluding incomplete reviews and restricting the analysis to the first review round, the final sample consisted of `r model_n` reviewer recommendations. 
 
@@ -365,13 +365,13 @@ One inescapable conclusion of our analysis is that, despite the 21^st^ century r
 
 Several limitations should be noted. Demographic information was incomplete for many reviewers, especially for gender and race/ethnicity, which may affect the representativeness of our findings. Our analysis was limited to a single journal, and its findings might not generalize to other journals and disciplines. Moreover, the observed associations do not establish causality, as reviewer expertise, availability, and manuscript characteristics may influence reviewer invitations and recommendations. 
 
-We emphasize several findings that emerged from this analysis. First, the importance of balancing author-suggested reviewers with non-suggested ones [@Fox2017-gb]. Second, given the high submission numbers from China's world-class scientific community, and the overall higher willingness of Chinese reviewers to accept invitations, we encourage AEs and Editors to take full advantage of their potential as reviewers [@Lin2022-na]. It can be difficult for non-Chinese scientists to identify unambiguously Chinese scientists, and initiatives such as ORCID are crucial in this regard and will benefit the entire scientific community [@Haak2012-sl]. Finally, we encourage journals to use reviewers not suggested by the authors, and factor in regional diversity to ensure fairness of the peer-review process.
+Nonetheless, we emphasize several findings that emerged from this analysis. First, the importance of balancing author-suggested reviewers with non-suggested ones [@Fox2017-gb]. Second, given the high submission numbers from China's world-class scientific community, and the overall higher willingness of Chinese reviewers to accept invitations, we encourage AEs and Editors to take full advantage of their potential as reviewers [@Lin2022-na]. It can be difficult for non-Chinese scientists to identify unambiguously Chinese scientists, and initiatives such as ORCID are crucial in this regard and will benefit the entire scientific community [@Haak2012-sl]. Finally, we encourage journals to use reviewers not suggested by the authors, and factor in regional diversity to ensure fairness of the peer-review process.
 
 # Conflict of Interest
 
 The authors declare there are no conflicts of interest for this manuscript.
-Authors B.B.-L., G.B., X.F., and M.A.X. serve as Editors and Editor in Chief of JGR: Biogeosciences. 
-Author T.S.C. is an employee of AGU, working in publications. 
+B.B.-L., G.B., X.F., and M.A.X. serve as Editors and Editor in Chief, respectively, of *JGR: Biogeosciences*. 
+T.S.C. is an employee of AGU, working in publications. 
 The authors did not take part in the editorial handling of this manuscript, including reviewer selection, evaluation, and the decision.
 
 # Data Availability Statement
@@ -382,14 +382,14 @@ archived at *TODO-IF-ACCEPTED*.
 
 # Author Contributions
 
-**Conceptualization:** Marguerite A. Xenopoulos
-**Data curation:** Tuba Sendinc Callovini
-**Investigation:** Tuba Sendinc Callovini, Ben Bond‐Lamberty
-**Software:** Tuba Sendinc Callovini, Ben Bond‐Lamberty
-**Visualization:** Tuba Sendinc Callovini, Ben Bond‐Lamberty
-**Writing – original draft:**  Ben Bond‐Lamberty
+**Conceptualization:** M.A.X.
+**Data curation:** T.S.C.
+**Investigation:** T.S.C., B.B.-L., M.A.X.
+**Software:** T.S.C., B.B.-L.
+**Visualization:** T.S.C., B.B.-L.
+**Writing – original draft:**  B.B.-L.
 **Writing – review & editing:**
-Ben Bond-Lamberty, Tuba Sendinc Callovini, Gil Bohrer, Xiaojuan Feng, Marguerite A. Xenopoulos
+B.B.-L., T.S.C., G.B., X.F., M.A.X.
 
 # Acknowledgments
 
@@ -409,11 +409,11 @@ M.A.X. was supported by a Canada Research Chair.
 
 ## Table 1
 
-**Proportional-odds logistic regression models testing same-region effect on reviewer recommendations.** Coefficients are reported as log odds. 
-Standard errors are reported in parentheses and odds ratios in brackets.
+**Proportional-odds logistic regression models testing same-region effect on reviewer recommendations.** 
 Model 1 is a proportional-odds ordinal logistic regression.
 In Models 2–4, the proportional-odds assumption is relaxed for *Same Region*, allowing its effect to vary across recommendation thresholds.
-*Same Region* coefficients are sign-reversed so that positive values and odds ratios above 1 indicate a greater likelihood of a more favorable recommendation.
+Coefficients are reported as log odds; the *Same Region* coefficients are sign-reversed so that positive values and odds ratios above 1 indicate a greater likelihood of a more favorable recommendation.
+Standard errors are reported in parentheses and odds ratios in brackets.
 Number of observations in each model (N) and Akaike Information Criterion (AIC) are given at the bottom of the table.
 
 ```{=tex}
