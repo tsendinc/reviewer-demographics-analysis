@@ -355,7 +355,7 @@ One inescapable conclusion of our analysis is that, despite the 21^st^ century r
 
 Several limitations should be noted. Demographic information was incomplete for many reviewers, especially for gender and race/ethnicity, which may affect the representativeness of our findings and could vary systematically by region; probing this question was beyond the scope of the current study, however. Our analysis was limited to a single journal, and its findings might not generalize to other journals and disciplines. Moreover, the observed associations do not establish causality, as reviewer expertise, availability, and manuscript characteristics may influence reviewer invitations and recommendations. 
 
-Nonetheless, we emphasize several findings that emerged from this analysis. First, the importance of balancing author-suggested reviewers with non-suggested ones [@Fox2017-gb]); we encourage journals to favor reviewers not suggested by authors. Second, given the high submission numbers from China's world-class scientific community, and the overall higher willingness of Chinese reviewers to accept invitations, we suggest that AEs and Editors take full advantage of their potential as reviewers [@Lin2022-na], while keeping in mind the same-region bias that holds true regardless of region of origin. It can be difficult for non-Chinese scientists to identify unambiguously Chinese scientists, and initiatives such as ORCID are crucial in this regard and will benefit the entire scientific community [@Haak2012-sl]. Finally, we encourage journals to factor in both regional and career-stage diversity to improve fairness of the peer-review process.
+Nonetheless, we emphasize several recommendations that emerged from this analysis. First, the importance of balancing author-suggested reviewers with non-suggested ones [@Fox2017-gb]); we encourage journals to prioritize reviewers not suggested by authors. Second, given the high submission numbers from China's world-class scientific community, and the overall higher willingness of Chinese reviewers to accept invitations, we suggest that AEs and Editors take full advantage of their potential as reviewers [@Lin2022-na], while keeping in mind the same-region bias that holds true regardless of region of origin. It can be difficult for non-Chinese scientists to identify unambiguously Chinese scientists, and initiatives such as ORCID are crucial in this regard and will benefit the entire scientific community [@Haak2012-sl]. Third, the advantages of double-blind review [@Aczel2025-pv] should be considered by all journals and funding institutions. Finally, we encourage journals to factor in both regional and career-stage diversity to improve fairness of the peer-review process.
 
 # Conflict of Interest
 
@@ -679,7 +679,7 @@ fig2 <- ggplot(
 ) +
   geom_col(
     width = 0.65,
-    fill = "#009E73"
+    fill = "grey"
   ) +
   geom_errorbar(
     aes(ymin = lower, ymax = upper),
