@@ -16,3 +16,6 @@
 
 # Don't ignore revision folder contents though
 !revision/*.docx
+
+# Zipped datasets for Zenodo
+Datasets.zip
