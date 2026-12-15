@@ -629,7 +629,8 @@ p <- ggplot() +
     expand = FALSE
   )
 
-p
+print(p)
+ggsave("final_figures/figure1.pdf", width = 12, height = 6)
 ```
 
 \label{fig:figure1}
@@ -709,7 +710,8 @@ fig2 <- ggplot(
     y = "Reviewer invitation acceptance rate"
   )
 
-fig2
+print(fig2)
+ggsave("final_figures/figure2.pdf", width = 12, height = 7)
 ```
 
 \label{fig:figure2}
@@ -768,7 +770,8 @@ fig3 <- ggplot(
   ylab("Reviewer recommendation rate") +
   facet_grid(~decision_type)
 
-fig3
+print(fig3)
+ggsave("final_figures/figure3.pdf", width = 12, height = 7)
 ```
 
 \vspace{0.2cm}
