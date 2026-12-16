@@ -210,6 +210,49 @@ preferred_data |>
 pref_minors <- make_pct(preferred_minors$decision_rate)
 names(pref_minors) <- preferred_minors$author_suggested
 
+# Divergence stats requested by Reviewer 2
+# This uses a new dataset that includes (anonymized) manuscript ID
+ms_divergence <- read_excel("Datasets/agreedreviewers_SDanalysis_data.xlsx")
+
+ms_divergence <- ms_divergence |> 
+  group_by(manuscript_id) |> 
+  # only keep manuscripts with both AS and non-AS reviewer
+  filter(any(author_suggested == "Author Suggested"),
+         any(author_suggested == "Not Suggested By Author")) |> 
+  # calculate reviewer counts, SD and pairwise differences
+  summarise(
+    n_as = sum(author_suggested == "Author Suggested"),
+    n_non_as = sum(author_suggested == "Not Suggested By Author"),
+    sd_rec = sd(recommendation_num),
+    pairwise_diff = list(
+      as.vector(
+        outer(
+          recommendation_num[author_suggested == "Author Suggested"],
+          recommendation_num[author_suggested == "Not Suggested By Author"],
+          FUN = "-"))) )  |> 
+  # calculate mean absolute divergence
+  rowwise() %>%
+  mutate(mean_divergence = mean(abs(pairwise_diff))) |> 
+  #c alculate mean signed difference
+  mutate(mean_signed_difference = mean(pairwise_diff)) |> 
+  # calculate disagreement rate
+  mutate(disagreement_rate = mean(pairwise_diff != 0)) |> 
+  ungroup() ->
+  ms_divergence_smry
+
+# Stats
+ms_divergence_smry %>%
+  summarise(
+    n_manuscripts = n(),
+    mean_sd = mean(sd_rec),
+    mean_divergence = mean(mean_divergence),
+    mean_signed_difference = mean(mean_signed_difference),
+    pct_disagreement =  make_pct(mean(disagreement_rate))) ->
+  ms_divergence_stats
+
+ms_divergence_ttest <- t.test(
+  ms_divergence$mean_signed_difference,
+  mu = 0)
 ```
 
 ```{r regression-table1, include=FALSE}
