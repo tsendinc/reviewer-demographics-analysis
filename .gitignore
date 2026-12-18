@@ -3,15 +3,19 @@
 .Ruserdata
 .Rproj.user/
 
-# Ignore figures created by script
-*.png
-
 # Ignore OS files
 .DS_Store
 
 # Rmarkdown products
+*.png
 *.pdf
 *.log
 *.tex
 *.html
 *.docx
+
+# Don't ignore revision folder contents though
+!revision/*.docx
+
+# Zipped datasets for Zenodo
+Datasets.zip
