@@ -1,6 +1,6 @@
 #DIVERGENCE BETWEEN AS AND NON-AS REVIEWERS IN TERMS OF REVIEWER RECOMMENDATIONS
 
-data <- read_excel("agreedreviewers_SDanalysis_data.xlsx")
+ms_divergence <- read_excel("Datasets/agreedreviewers_SDanalysis_data.xlsx")
 
 #group by manuscript
 ms_divergence <- ms_divergence %>%
